@@ -1,0 +1,3554 @@
+{
+    "select_painting_wo_button": [
+        {
+            "task": {
+                "components": [
+                    {
+                        "name": "table",
+                        "xml_path": "obj/meshes/table/table.xml",
+                        "position": [
+                            -5.430883601345126e-18,
+                            1.0557247676224753e-17,
+                            -7.531283869510967e-07
+                        ],
+                        "orientation": [
+                            1.0,
+                            1.240349850120545e-17,
+                            5.226179245524338e-18,
+                            -1.0624175394048277e-20
+                        ],
+                        "class": "Table",
+                        "materials": [
+                            "wood"
+                        ]
+                    },
+                    {
+                        "name": "realism_painting",
+                        "xml_path": "obj/meshes/paintings/painting.xml",
+                        "position": [
+                            -0.39777202824517033,
+                            -0.1168371622321838,
+                            0.78
+                        ],
+                        "orientation": [
+                            1.0,
+                            0.0,
+                            0.0,
+                            0.0
+                        ],
+                        "class": "Painting",
+                        "style": "Realism",
+                        "specific_painting": "Golden Autumn"
+                    }
+                ],
+                "scene": {
+                    "name": "default",
+                    "position": [
+                        0.0,
+                        0.0,
+                        0.0
+                    ],
+                    "orientation": [
+                        1.0,
+                        0.0,
+                        0.0,
+                        0.0
+                    ],
+                    "floor_textures": [
+                        "floorplane"
+                    ]
+                },
+                "instructions": [
+                    "select the painting."
+                ],
+                "conditions": {
+                    "press_entity": {
+                        "target_entity": "realism_painting",
+                        "robot": "robot"
+                    }
+                },
+                "target_entity": "realism_painting",
+                "target_container": null
+            }
+        },
+        {
+            "task": {
+                "components": [
+                    {
+                        "name": "table",
+                        "xml_path": "obj/meshes/table/table.xml",
+                        "position": [
+                            -5.430883601345126e-18,
+                            1.0557247676224753e-17,
+                            -7.531283869510967e-07
+                        ],
+                        "orientation": [
+                            1.0,
+                            1.240349850120545e-17,
+                            5.226179245524338e-18,
+                            -1.0624175394048277e-20
+                        ],
+                        "class": "Table",
+                        "materials": [
+                            "wood"
+                        ]
+                    },
+                    {
+                        "name": "surrealism_painting",
+                        "xml_path": "obj/meshes/paintings/painting.xml",
+                        "position": [
+                            -0.00639495110781875,
+                            0.04680277632354893,
+                            0.78
+                        ],
+                        "orientation": [
+                            1.0,
+                            0.0,
+                            0.0,
+                            0.0
+                        ],
+                        "class": "Painting",
+                        "style": "Surrealism",
+                        "specific_painting": "The Hallucinogenic Toreador"
+                    }
+                ],
+                "scene": {
+                    "name": "default",
+                    "position": [
+                        0.0,
+                        0.0,
+                        0.0
+                    ],
+                    "orientation": [
+                        1.0,
+                        0.0,
+                        0.0,
+                        0.0
+                    ],
+                    "floor_textures": [
+                        "floorplane"
+                    ]
+                },
+                "instructions": [
+                    "select the painting."
+                ],
+                "conditions": {
+                    "press_entity": {
+                        "target_entity": "surrealism_painting",
+                        "robot": "robot"
+                    }
+                },
+                "target_entity": "surrealism_painting",
+                "target_container": null
+            }
+        },
+        {
+            "task": {
+                "components": [
+                    {
+                        "name": "table",
+                        "xml_path": "obj/meshes/table/table.xml",
+                        "position": [
+                            -5.430883601345126e-18,
+                            1.0557247676224753e-17,
+                            -7.531283869510967e-07
+                        ],
+                        "orientation": [
+                            1.0,
+                            1.240349850120545e-17,
+                            5.226179245524338e-18,
+                            -1.0624175394048277e-20
+                        ],
+                        "class": "Table",
+                        "materials": [
+                            "wood"
+                        ]
+                    },
+                    {
+                        "name": "cubism_painting",
+                        "xml_path": "obj/meshes/paintings/painting.xml",
+                        "position": [
+                            0.3690268648018139,
+                            -0.14105939745163718,
+                            0.78
+                        ],
+                        "orientation": [
+                            1.0,
+                            0.0,
+                            0.0,
+                            0.0
+                        ],
+                        "class": "Painting",
+                        "style": "Cubism",
+                        "specific_painting": "Guernica"
+                    }
+                ],
+                "scene": {
+                    "name": "default",
+                    "position": [
+                        0.0,
+                        0.0,
+                        0.0
+                    ],
+                    "orientation": [
+                        1.0,
+                        0.0,
+                        0.0,
+                        0.0
+                    ],
+                    "floor_textures": [
+                        "floorplane"
+                    ]
+                },
+                "instructions": [
+                    "select the painting."
+                ],
+                "conditions": {
+                    "press_entity": {
+                        "target_entity": "cubism_painting",
+                        "robot": "robot"
+                    }
+                },
+                "target_entity": "cubism_painting",
+                "target_container": null
+            }
+        },
+        {
+            "task": {
+                "components": [
+                    {
+                        "name": "table",
+                        "xml_path": "obj/meshes/table/table.xml",
+                        "position": [
+                            -5.430883601345126e-18,
+                            1.0557247676224753e-17,
+                            -7.531283869510967e-07
+                        ],
+                        "orientation": [
+                            1.0,
+                            1.240349850120545e-17,
+                            5.226179245524338e-18,
+                            -1.0624175394048277e-20
+                        ],
+                        "class": "Table",
+                        "materials": [
+                            "wood"
+                        ]
+                    },
+                    {
+                        "name": "realism_painting",
+                        "xml_path": "obj/meshes/paintings/painting.xml",
+                        "position": [
+                            0.46051609202189137,
+                            -0.06828271694349752,
+                            0.78
+                        ],
+                        "orientation": [
+                            1.0,
+                            0.0,
+                            0.0,
+                            0.0
+                        ],
+                        "class": "Painting",
+                        "style": "Realism",
+                        "specific_painting": "Arrangement in Grey and Black No. 1"
+                    }
+                ],
+                "scene": {
+                    "name": "default",
+                    "position": [
+                        0.0,
+                        0.0,
+                        0.0
+                    ],
+                    "orientation": [
+                        1.0,
+                        0.0,
+                        0.0,
+                        0.0
+                    ],
+                    "floor_textures": [
+                        "floorplane"
+                    ]
+                },
+                "instructions": [
+                    "select the painting."
+                ],
+                "conditions": {
+                    "press_entity": {
+                        "target_entity": "realism_painting",
+                        "robot": "robot"
+                    }
+                },
+                "target_entity": "realism_painting",
+                "target_container": null
+            }
+        },
+        {
+            "task": {
+                "components": [
+                    {
+                        "name": "table",
+                        "xml_path": "obj/meshes/table/table.xml",
+                        "position": [
+                            -5.430883601345126e-18,
+                            1.0557247676224753e-17,
+                            -7.531283869510967e-07
+                        ],
+                        "orientation": [
+                            1.0,
+                            1.240349850120545e-17,
+                            5.226179245524338e-18,
+                            -1.0624175394048277e-20
+                        ],
+                        "class": "Table",
+                        "materials": [
+                            "wood"
+                        ]
+                    },
+                    {
+                        "name": "surrealism_painting",
+                        "xml_path": "obj/meshes/paintings/painting.xml",
+                        "position": [
+                            0.009493564960345275,
+                            -0.03278868612635666,
+                            0.78
+                        ],
+                        "orientation": [
+                            1.0,
+                            0.0,
+                            0.0,
+                            0.0
+                        ],
+                        "class": "Painting",
+                        "style": "Surrealism",
+                        "specific_painting": "The Burning Giraffe"
+                    }
+                ],
+                "scene": {
+                    "name": "default",
+                    "position": [
+                        0.0,
+                        0.0,
+                        0.0
+                    ],
+                    "orientation": [
+                        1.0,
+                        0.0,
+                        0.0,
+                        0.0
+                    ],
+                    "floor_textures": [
+                        "floorplane"
+                    ]
+                },
+                "instructions": [
+                    "select the painting."
+                ],
+                "conditions": {
+                    "press_entity": {
+                        "target_entity": "surrealism_painting",
+                        "robot": "robot"
+                    }
+                },
+                "target_entity": "surrealism_painting",
+                "target_container": null
+            }
+        },
+        {
+            "task": {
+                "components": [
+                    {
+                        "name": "table",
+                        "xml_path": "obj/meshes/table/table.xml",
+                        "position": [
+                            -5.430883601345126e-18,
+                            1.0557247676224753e-17,
+                            -7.531283869510967e-07
+                        ],
+                        "orientation": [
+                            1.0,
+                            1.240349850120545e-17,
+                            5.226179245524338e-18,
+                            -1.0624175394048277e-20
+                        ],
+                        "class": "Table",
+                        "materials": [
+                            "wood"
+                        ]
+                    },
+                    {
+                        "name": "romanticism_painting",
+                        "xml_path": "obj/meshes/paintings/painting.xml",
+                        "position": [
+                            -0.435219103546592,
+                            0.06657645048031739,
+                            0.78
+                        ],
+                        "orientation": [
+                            1.0,
+                            0.0,
+                            0.0,
+                            0.0
+                        ],
+                        "class": "Painting",
+                        "style": "Romanticism",
+                        "specific_painting": "The Burning of the Houses of Lords and Commons"
+                    }
+                ],
+                "scene": {
+                    "name": "default",
+                    "position": [
+                        0.0,
+                        0.0,
+                        0.0
+                    ],
+                    "orientation": [
+                        1.0,
+                        0.0,
+                        0.0,
+                        0.0
+                    ],
+                    "floor_textures": [
+                        "floorplane"
+                    ]
+                },
+                "instructions": [
+                    "select the painting."
+                ],
+                "conditions": {
+                    "press_entity": {
+                        "target_entity": "romanticism_painting",
+                        "robot": "robot"
+                    }
+                },
+                "target_entity": "romanticism_painting",
+                "target_container": null
+            }
+        },
+        {
+            "task": {
+                "components": [
+                    {
+                        "name": "table",
+                        "xml_path": "obj/meshes/table/table.xml",
+                        "position": [
+                            -5.430883601345126e-18,
+                            1.0557247676224753e-17,
+                            -7.531283869510967e-07
+                        ],
+                        "orientation": [
+                            1.0,
+                            1.240349850120545e-17,
+                            5.226179245524338e-18,
+                            -1.0624175394048277e-20
+                        ],
+                        "class": "Table",
+                        "materials": [
+                            "wood"
+                        ]
+                    },
+                    {
+                        "name": "art nouveau_painting",
+                        "xml_path": "obj/meshes/paintings/painting.xml",
+                        "position": [
+                            0.42221322017859014,
+                            -0.11122848148372388,
+                            0.78
+                        ],
+                        "orientation": [
+                            1.0,
+                            0.0,
+                            0.0,
+                            0.0
+                        ],
+                        "class": "Painting",
+                        "style": "Art Nouveau",
+                        "specific_painting": "Portrait of Adele Bloch-Bauer I"
+                    }
+                ],
+                "scene": {
+                    "name": "default",
+                    "position": [
+                        0.0,
+                        0.0,
+                        0.0
+                    ],
+                    "orientation": [
+                        1.0,
+                        0.0,
+                        0.0,
+                        0.0
+                    ],
+                    "floor_textures": [
+                        "floorplane"
+                    ]
+                },
+                "instructions": [
+                    "select the painting."
+                ],
+                "conditions": {
+                    "press_entity": {
+                        "target_entity": "art nouveau_painting",
+                        "robot": "robot"
+                    }
+                },
+                "target_entity": "art nouveau_painting",
+                "target_container": null
+            }
+        },
+        {
+            "task": {
+                "components": [
+                    {
+                        "name": "table",
+                        "xml_path": "obj/meshes/table/table.xml",
+                        "position": [
+                            -5.430883601345126e-18,
+                            1.0557247676224753e-17,
+                            -7.531283869510967e-07
+                        ],
+                        "orientation": [
+                            1.0,
+                            1.240349850120545e-17,
+                            5.226179245524338e-18,
+                            -1.0624175394048277e-20
+                        ],
+                        "class": "Table",
+                        "materials": [
+                            "wood"
+                        ]
+                    },
+                    {
+                        "name": "romanticism_painting",
+                        "xml_path": "obj/meshes/paintings/painting.xml",
+                        "position": [
+                            -0.0760909213219676,
+                            -0.022509142356264708,
+                            0.78
+                        ],
+                        "orientation": [
+                            1.0,
+                            0.0,
+                            0.0,
+                            0.0
+                        ],
+                        "class": "Painting",
+                        "style": "Romanticism",
+                        "specific_painting": "Das Eismeer"
+                    }
+                ],
+                "scene": {
+                    "name": "default",
+                    "position": [
+                        0.0,
+                        0.0,
+                        0.0
+                    ],
+                    "orientation": [
+                        1.0,
+                        0.0,
+                        0.0,
+                        0.0
+                    ],
+                    "floor_textures": [
+                        "floorplane"
+                    ]
+                },
+                "instructions": [
+                    "select the painting."
+                ],
+                "conditions": {
+                    "press_entity": {
+                        "target_entity": "romanticism_painting",
+                        "robot": "robot"
+                    }
+                },
+                "target_entity": "romanticism_painting",
+                "target_container": null
+            }
+        },
+        {
+            "task": {
+                "components": [
+                    {
+                        "name": "table",
+                        "xml_path": "obj/meshes/table/table.xml",
+                        "position": [
+                            -5.430883601345126e-18,
+                            1.0557247676224753e-17,
+                            -7.531283869510967e-07
+                        ],
+                        "orientation": [
+                            1.0,
+                            1.240349850120545e-17,
+                            5.226179245524338e-18,
+                            -1.0624175394048277e-20
+                        ],
+                        "class": "Table",
+                        "materials": [
+                            "wood"
+                        ]
+                    },
+                    {
+                        "name": "symbolism_painting",
+                        "xml_path": "obj/meshes/paintings/painting.xml",
+                        "position": [
+                            0.31397000771807915,
+                            0.05606241991237235,
+                            0.78
+                        ],
+                        "orientation": [
+                            1.0,
+                            0.0,
+                            0.0,
+                            0.0
+                        ],
+                        "class": "Painting",
+                        "style": "Symbolism",
+                        "specific_painting": "Hesiod and the Muse"
+                    }
+                ],
+                "scene": {
+                    "name": "default",
+                    "position": [
+                        0.0,
+                        0.0,
+                        0.0
+                    ],
+                    "orientation": [
+                        1.0,
+                        0.0,
+                        0.0,
+                        0.0
+                    ],
+                    "floor_textures": [
+                        "floorplane"
+                    ]
+                },
+                "instructions": [
+                    "select the painting."
+                ],
+                "conditions": {
+                    "press_entity": {
+                        "target_entity": "symbolism_painting",
+                        "robot": "robot"
+                    }
+                },
+                "target_entity": "symbolism_painting",
+                "target_container": null
+            }
+        },
+        {
+            "task": {
+                "components": [
+                    {
+                        "name": "table",
+                        "xml_path": "obj/meshes/table/table.xml",
+                        "position": [
+                            -5.430883601345126e-18,
+                            1.0557247676224753e-17,
+                            -7.531283869510967e-07
+                        ],
+                        "orientation": [
+                            1.0,
+                            1.240349850120545e-17,
+                            5.226179245524338e-18,
+                            -1.0624175394048277e-20
+                        ],
+                        "class": "Table",
+                        "materials": [
+                            "wood"
+                        ]
+                    },
+                    {
+                        "name": "baroque_painting",
+                        "xml_path": "obj/meshes/paintings/painting.xml",
+                        "position": [
+                            0.47136544792820917,
+                            0.06248040117911424,
+                            0.78
+                        ],
+                        "orientation": [
+                            1.0,
+                            0.0,
+                            0.0,
+                            0.0
+                        ],
+                        "class": "Painting",
+                        "style": "Baroque",
+                        "specific_painting": "Gezicht op Delft"
+                    }
+                ],
+                "scene": {
+                    "name": "default",
+                    "position": [
+                        0.0,
+                        0.0,
+                        0.0
+                    ],
+                    "orientation": [
+                        1.0,
+                        0.0,
+                        0.0,
+                        0.0
+                    ],
+                    "floor_textures": [
+                        "floorplane"
+                    ]
+                },
+                "instructions": [
+                    "select the painting."
+                ],
+                "conditions": {
+                    "press_entity": {
+                        "target_entity": "baroque_painting",
+                        "robot": "robot"
+                    }
+                },
+                "target_entity": "baroque_painting",
+                "target_container": null
+            }
+        },
+        {
+            "task": {
+                "components": [
+                    {
+                        "name": "table",
+                        "xml_path": "obj/meshes/table/table.xml",
+                        "position": [
+                            -5.430883601345126e-18,
+                            1.0557247676224753e-17,
+                            -7.531283869510967e-07
+                        ],
+                        "orientation": [
+                            1.0,
+                            1.240349850120545e-17,
+                            5.226179245524338e-18,
+                            -1.0624175394048277e-20
+                        ],
+                        "class": "Table",
+                        "materials": [
+                            "wood"
+                        ]
+                    },
+                    {
+                        "name": "minimalism_painting",
+                        "xml_path": "obj/meshes/paintings/painting.xml",
+                        "position": [
+                            0.40810753200350747,
+                            -0.07166845576874303,
+                            0.78
+                        ],
+                        "orientation": [
+                            1.0,
+                            0.0,
+                            0.0,
+                            0.0
+                        ],
+                        "class": "Painting",
+                        "style": "Minimalism",
+                        "specific_painting": "Die Fahne Hoch!"
+                    }
+                ],
+                "scene": {
+                    "name": "default",
+                    "position": [
+                        0.0,
+                        0.0,
+                        0.0
+                    ],
+                    "orientation": [
+                        1.0,
+                        0.0,
+                        0.0,
+                        0.0
+                    ],
+                    "floor_textures": [
+                        "floorplane"
+                    ]
+                },
+                "instructions": [
+                    "select the painting."
+                ],
+                "conditions": {
+                    "press_entity": {
+                        "target_entity": "minimalism_painting",
+                        "robot": "robot"
+                    }
+                },
+                "target_entity": "minimalism_painting",
+                "target_container": null
+            }
+        },
+        {
+            "task": {
+                "components": [
+                    {
+                        "name": "table",
+                        "xml_path": "obj/meshes/table/table.xml",
+                        "position": [
+                            -5.430883601345126e-18,
+                            1.0557247676224753e-17,
+                            -7.531283869510967e-07
+                        ],
+                        "orientation": [
+                            1.0,
+                            1.240349850120545e-17,
+                            5.226179245524338e-18,
+                            -1.0624175394048277e-20
+                        ],
+                        "class": "Table",
+                        "materials": [
+                            "wood"
+                        ]
+                    },
+                    {
+                        "name": "ukiyo-e_painting",
+                        "xml_path": "obj/meshes/paintings/painting.xml",
+                        "position": [
+                            -0.39072358676606506,
+                            -0.03611317491302017,
+                            0.78
+                        ],
+                        "orientation": [
+                            1.0,
+                            0.0,
+                            0.0,
+                            0.0
+                        ],
+                        "class": "Painting",
+                        "style": "Ukiyo-e",
+                        "specific_painting": "\u99ff\u5dde\u5927\u91ce\u65b0\u7530"
+                    }
+                ],
+                "scene": {
+                    "name": "default",
+                    "position": [
+                        0.0,
+                        0.0,
+                        0.0
+                    ],
+                    "orientation": [
+                        1.0,
+                        0.0,
+                        0.0,
+                        0.0
+                    ],
+                    "floor_textures": [
+                        "floorplane"
+                    ]
+                },
+                "instructions": [
+                    "select the painting."
+                ],
+                "conditions": {
+                    "press_entity": {
+                        "target_entity": "ukiyo-e_painting",
+                        "robot": "robot"
+                    }
+                },
+                "target_entity": "ukiyo-e_painting",
+                "target_container": null
+            }
+        },
+        {
+            "task": {
+                "components": [
+                    {
+                        "name": "table",
+                        "xml_path": "obj/meshes/table/table.xml",
+                        "position": [
+                            -5.430883601345126e-18,
+                            1.0557247676224753e-17,
+                            -7.531283869510967e-07
+                        ],
+                        "orientation": [
+                            1.0,
+                            1.240349850120545e-17,
+                            5.226179245524338e-18,
+                            -1.0624175394048277e-20
+                        ],
+                        "class": "Table",
+                        "materials": [
+                            "wood"
+                        ]
+                    },
+                    {
+                        "name": "baroque_painting",
+                        "xml_path": "obj/meshes/paintings/painting.xml",
+                        "position": [
+                            0.005896654873160018,
+                            -0.05950896314273202,
+                            0.78
+                        ],
+                        "orientation": [
+                            1.0,
+                            0.0,
+                            0.0,
+                            0.0
+                        ],
+                        "class": "Painting",
+                        "style": "Baroque",
+                        "specific_painting": "De Nachtwacht"
+                    }
+                ],
+                "scene": {
+                    "name": "default",
+                    "position": [
+                        0.0,
+                        0.0,
+                        0.0
+                    ],
+                    "orientation": [
+                        1.0,
+                        0.0,
+                        0.0,
+                        0.0
+                    ],
+                    "floor_textures": [
+                        "floorplane"
+                    ]
+                },
+                "instructions": [
+                    "select the painting."
+                ],
+                "conditions": {
+                    "press_entity": {
+                        "target_entity": "baroque_painting",
+                        "robot": "robot"
+                    }
+                },
+                "target_entity": "baroque_painting",
+                "target_container": null
+            }
+        },
+        {
+            "task": {
+                "components": [
+                    {
+                        "name": "table",
+                        "xml_path": "obj/meshes/table/table.xml",
+                        "position": [
+                            -5.430883601345126e-18,
+                            1.0557247676224753e-17,
+                            -7.531283869510967e-07
+                        ],
+                        "orientation": [
+                            1.0,
+                            1.240349850120545e-17,
+                            5.226179245524338e-18,
+                            -1.0624175394048277e-20
+                        ],
+                        "class": "Table",
+                        "materials": [
+                            "wood"
+                        ]
+                    },
+                    {
+                        "name": "post-impressionism_painting",
+                        "xml_path": "obj/meshes/paintings/painting.xml",
+                        "position": [
+                            -0.03382434305547404,
+                            0.05337271657025437,
+                            0.78
+                        ],
+                        "orientation": [
+                            1.0,
+                            0.0,
+                            0.0,
+                            0.0
+                        ],
+                        "class": "Painting",
+                        "style": "Post-Impressionism",
+                        "specific_painting": "Le Cirque"
+                    }
+                ],
+                "scene": {
+                    "name": "default",
+                    "position": [
+                        0.0,
+                        0.0,
+                        0.0
+                    ],
+                    "orientation": [
+                        1.0,
+                        0.0,
+                        0.0,
+                        0.0
+                    ],
+                    "floor_textures": [
+                        "floorplane"
+                    ]
+                },
+                "instructions": [
+                    "select the painting."
+                ],
+                "conditions": {
+                    "press_entity": {
+                        "target_entity": "post-impressionism_painting",
+                        "robot": "robot"
+                    }
+                },
+                "target_entity": "post-impressionism_painting",
+                "target_container": null
+            }
+        },
+        {
+            "task": {
+                "components": [
+                    {
+                        "name": "table",
+                        "xml_path": "obj/meshes/table/table.xml",
+                        "position": [
+                            -5.430883601345126e-18,
+                            1.0557247676224753e-17,
+                            -7.531283869510967e-07
+                        ],
+                        "orientation": [
+                            1.0,
+                            1.240349850120545e-17,
+                            5.226179245524338e-18,
+                            -1.0624175394048277e-20
+                        ],
+                        "class": "Table",
+                        "materials": [
+                            "wood"
+                        ]
+                    },
+                    {
+                        "name": "minimalism_painting",
+                        "xml_path": "obj/meshes/paintings/painting.xml",
+                        "position": [
+                            -0.06767745569747104,
+                            0.013765790522098448,
+                            0.78
+                        ],
+                        "orientation": [
+                            1.0,
+                            0.0,
+                            0.0,
+                            0.0
+                        ],
+                        "class": "Painting",
+                        "style": "Minimalism",
+                        "specific_painting": "Die Fahne Hoch!"
+                    }
+                ],
+                "scene": {
+                    "name": "default",
+                    "position": [
+                        0.0,
+                        0.0,
+                        0.0
+                    ],
+                    "orientation": [
+                        1.0,
+                        0.0,
+                        0.0,
+                        0.0
+                    ],
+                    "floor_textures": [
+                        "floorplane"
+                    ]
+                },
+                "instructions": [
+                    "select the painting."
+                ],
+                "conditions": {
+                    "press_entity": {
+                        "target_entity": "minimalism_painting",
+                        "robot": "robot"
+                    }
+                },
+                "target_entity": "minimalism_painting",
+                "target_container": null
+            }
+        },
+        {
+            "task": {
+                "components": [
+                    {
+                        "name": "table",
+                        "xml_path": "obj/meshes/table/table.xml",
+                        "position": [
+                            -5.430883601345126e-18,
+                            1.0557247676224753e-17,
+                            -7.531283869510967e-07
+                        ],
+                        "orientation": [
+                            1.0,
+                            1.240349850120545e-17,
+                            5.226179245524338e-18,
+                            -1.0624175394048277e-20
+                        ],
+                        "class": "Table",
+                        "materials": [
+                            "wood"
+                        ]
+                    },
+                    {
+                        "name": "academicism_painting",
+                        "xml_path": "obj/meshes/paintings/painting.xml",
+                        "position": [
+                            -0.461510092735025,
+                            -0.14084244522278616,
+                            0.78
+                        ],
+                        "orientation": [
+                            1.0,
+                            0.0,
+                            0.0,
+                            0.0
+                        ],
+                        "class": "Painting",
+                        "style": "Academicism",
+                        "specific_painting": "La Naissance de V\u00e9nus (Cabanel)"
+                    }
+                ],
+                "scene": {
+                    "name": "default",
+                    "position": [
+                        0.0,
+                        0.0,
+                        0.0
+                    ],
+                    "orientation": [
+                        1.0,
+                        0.0,
+                        0.0,
+                        0.0
+                    ],
+                    "floor_textures": [
+                        "floorplane"
+                    ]
+                },
+                "instructions": [
+                    "select the painting."
+                ],
+                "conditions": {
+                    "press_entity": {
+                        "target_entity": "academicism_painting",
+                        "robot": "robot"
+                    }
+                },
+                "target_entity": "academicism_painting",
+                "target_container": null
+            }
+        },
+        {
+            "task": {
+                "components": [
+                    {
+                        "name": "table",
+                        "xml_path": "obj/meshes/table/table.xml",
+                        "position": [
+                            -5.430883601345126e-18,
+                            1.0557247676224753e-17,
+                            -7.531283869510967e-07
+                        ],
+                        "orientation": [
+                            1.0,
+                            1.240349850120545e-17,
+                            5.226179245524338e-18,
+                            -1.0624175394048277e-20
+                        ],
+                        "class": "Table",
+                        "materials": [
+                            "wood"
+                        ]
+                    },
+                    {
+                        "name": "rococo_painting",
+                        "xml_path": "obj/meshes/paintings/painting.xml",
+                        "position": [
+                            0.002699768495107467,
+                            -0.000460763442641704,
+                            0.78
+                        ],
+                        "orientation": [
+                            1.0,
+                            0.0,
+                            0.0,
+                            0.0
+                        ],
+                        "class": "Painting",
+                        "style": "Rococo",
+                        "specific_painting": "L'embarquement pour Cyth\u00e8re"
+                    }
+                ],
+                "scene": {
+                    "name": "default",
+                    "position": [
+                        0.0,
+                        0.0,
+                        0.0
+                    ],
+                    "orientation": [
+                        1.0,
+                        0.0,
+                        0.0,
+                        0.0
+                    ],
+                    "floor_textures": [
+                        "floorplane"
+                    ]
+                },
+                "instructions": [
+                    "select the painting."
+                ],
+                "conditions": {
+                    "press_entity": {
+                        "target_entity": "rococo_painting",
+                        "robot": "robot"
+                    }
+                },
+                "target_entity": "rococo_painting",
+                "target_container": null
+            }
+        },
+        {
+            "task": {
+                "components": [
+                    {
+                        "name": "table",
+                        "xml_path": "obj/meshes/table/table.xml",
+                        "position": [
+                            -5.430883601345126e-18,
+                            1.0557247676224753e-17,
+                            -7.531283869510967e-07
+                        ],
+                        "orientation": [
+                            1.0,
+                            1.240349850120545e-17,
+                            5.226179245524338e-18,
+                            -1.0624175394048277e-20
+                        ],
+                        "class": "Table",
+                        "materials": [
+                            "wood"
+                        ]
+                    },
+                    {
+                        "name": "art nouveau_painting",
+                        "xml_path": "obj/meshes/paintings/painting.xml",
+                        "position": [
+                            -0.41359170039269055,
+                            -0.11399724093590029,
+                            0.78
+                        ],
+                        "orientation": [
+                            1.0,
+                            0.0,
+                            0.0,
+                            0.0
+                        ],
+                        "class": "Painting",
+                        "style": "Art Nouveau",
+                        "specific_painting": "Lady with a Fan"
+                    }
+                ],
+                "scene": {
+                    "name": "default",
+                    "position": [
+                        0.0,
+                        0.0,
+                        0.0
+                    ],
+                    "orientation": [
+                        1.0,
+                        0.0,
+                        0.0,
+                        0.0
+                    ],
+                    "floor_textures": [
+                        "floorplane"
+                    ]
+                },
+                "instructions": [
+                    "select the painting."
+                ],
+                "conditions": {
+                    "press_entity": {
+                        "target_entity": "art nouveau_painting",
+                        "robot": "robot"
+                    }
+                },
+                "target_entity": "art nouveau_painting",
+                "target_container": null
+            }
+        },
+        {
+            "task": {
+                "components": [
+                    {
+                        "name": "table",
+                        "xml_path": "obj/meshes/table/table.xml",
+                        "position": [
+                            -5.430883601345126e-18,
+                            1.0557247676224753e-17,
+                            -7.531283869510967e-07
+                        ],
+                        "orientation": [
+                            1.0,
+                            1.240349850120545e-17,
+                            5.226179245524338e-18,
+                            -1.0624175394048277e-20
+                        ],
+                        "class": "Table",
+                        "materials": [
+                            "wood"
+                        ]
+                    },
+                    {
+                        "name": "cubism_painting",
+                        "xml_path": "obj/meshes/paintings/painting.xml",
+                        "position": [
+                            -0.3821558516451572,
+                            -0.10060260579471042,
+                            0.78
+                        ],
+                        "orientation": [
+                            1.0,
+                            0.0,
+                            0.0,
+                            0.0
+                        ],
+                        "class": "Painting",
+                        "style": "Cubism",
+                        "specific_painting": "Girl before a mirror"
+                    }
+                ],
+                "scene": {
+                    "name": "default",
+                    "position": [
+                        0.0,
+                        0.0,
+                        0.0
+                    ],
+                    "orientation": [
+                        1.0,
+                        0.0,
+                        0.0,
+                        0.0
+                    ],
+                    "floor_textures": [
+                        "floorplane"
+                    ]
+                },
+                "instructions": [
+                    "select the painting."
+                ],
+                "conditions": {
+                    "press_entity": {
+                        "target_entity": "cubism_painting",
+                        "robot": "robot"
+                    }
+                },
+                "target_entity": "cubism_painting",
+                "target_container": null
+            }
+        },
+        {
+            "task": {
+                "components": [
+                    {
+                        "name": "table",
+                        "xml_path": "obj/meshes/table/table.xml",
+                        "position": [
+                            -5.430883601345126e-18,
+                            1.0557247676224753e-17,
+                            -7.531283869510967e-07
+                        ],
+                        "orientation": [
+                            1.0,
+                            1.240349850120545e-17,
+                            5.226179245524338e-18,
+                            -1.0624175394048277e-20
+                        ],
+                        "class": "Table",
+                        "materials": [
+                            "wood"
+                        ]
+                    },
+                    {
+                        "name": "academicism_painting",
+                        "xml_path": "obj/meshes/paintings/painting.xml",
+                        "position": [
+                            -0.40583560757982284,
+                            -0.11499239679777354,
+                            0.78
+                        ],
+                        "orientation": [
+                            1.0,
+                            0.0,
+                            0.0,
+                            0.0
+                        ],
+                        "class": "Painting",
+                        "style": "Academicism",
+                        "specific_painting": "Vente d'esclaves \u00e0 Rome"
+                    }
+                ],
+                "scene": {
+                    "name": "default",
+                    "position": [
+                        0.0,
+                        0.0,
+                        0.0
+                    ],
+                    "orientation": [
+                        1.0,
+                        0.0,
+                        0.0,
+                        0.0
+                    ],
+                    "floor_textures": [
+                        "floorplane"
+                    ]
+                },
+                "instructions": [
+                    "select the painting."
+                ],
+                "conditions": {
+                    "press_entity": {
+                        "target_entity": "academicism_painting",
+                        "robot": "robot"
+                    }
+                },
+                "target_entity": "academicism_painting",
+                "target_container": null
+            }
+        },
+        {
+            "task": {
+                "components": [
+                    {
+                        "name": "table",
+                        "xml_path": "obj/meshes/table/table.xml",
+                        "position": [
+                            -5.430883601345126e-18,
+                            1.0557247676224753e-17,
+                            -7.531283869510967e-07
+                        ],
+                        "orientation": [
+                            1.0,
+                            1.240349850120545e-17,
+                            5.226179245524338e-18,
+                            -1.0624175394048277e-20
+                        ],
+                        "class": "Table",
+                        "materials": [
+                            "wood"
+                        ]
+                    },
+                    {
+                        "name": "rococo_painting",
+                        "xml_path": "obj/meshes/paintings/painting.xml",
+                        "position": [
+                            0.05350030952461503,
+                            -0.09024368048115272,
+                            0.78
+                        ],
+                        "orientation": [
+                            1.0,
+                            0.0,
+                            0.0,
+                            0.0
+                        ],
+                        "class": "Painting",
+                        "style": "Rococo",
+                        "specific_painting": "The Setting of the Sun"
+                    }
+                ],
+                "scene": {
+                    "name": "default",
+                    "position": [
+                        0.0,
+                        0.0,
+                        0.0
+                    ],
+                    "orientation": [
+                        1.0,
+                        0.0,
+                        0.0,
+                        0.0
+                    ],
+                    "floor_textures": [
+                        "floorplane"
+                    ]
+                },
+                "instructions": [
+                    "select the painting."
+                ],
+                "conditions": {
+                    "press_entity": {
+                        "target_entity": "rococo_painting",
+                        "robot": "robot"
+                    }
+                },
+                "target_entity": "rococo_painting",
+                "target_container": null
+            }
+        },
+        {
+            "task": {
+                "components": [
+                    {
+                        "name": "table",
+                        "xml_path": "obj/meshes/table/table.xml",
+                        "position": [
+                            -5.430883601345126e-18,
+                            1.0557247676224753e-17,
+                            -7.531283869510967e-07
+                        ],
+                        "orientation": [
+                            1.0,
+                            1.240349850120545e-17,
+                            5.226179245524338e-18,
+                            -1.0624175394048277e-20
+                        ],
+                        "class": "Table",
+                        "materials": [
+                            "wood"
+                        ]
+                    },
+                    {
+                        "name": "symbolism_painting",
+                        "xml_path": "obj/meshes/paintings/painting.xml",
+                        "position": [
+                            -0.028865793530095857,
+                            0.06112378356502614,
+                            0.78
+                        ],
+                        "orientation": [
+                            1.0,
+                            0.0,
+                            0.0,
+                            0.0
+                        ],
+                        "class": "Painting",
+                        "style": "Symbolism",
+                        "specific_painting": "L'Apparition"
+                    }
+                ],
+                "scene": {
+                    "name": "default",
+                    "position": [
+                        0.0,
+                        0.0,
+                        0.0
+                    ],
+                    "orientation": [
+                        1.0,
+                        0.0,
+                        0.0,
+                        0.0
+                    ],
+                    "floor_textures": [
+                        "floorplane"
+                    ]
+                },
+                "instructions": [
+                    "select the painting."
+                ],
+                "conditions": {
+                    "press_entity": {
+                        "target_entity": "symbolism_painting",
+                        "robot": "robot"
+                    }
+                },
+                "target_entity": "symbolism_painting",
+                "target_container": null
+            }
+        },
+        {
+            "task": {
+                "components": [
+                    {
+                        "name": "table",
+                        "xml_path": "obj/meshes/table/table.xml",
+                        "position": [
+                            -5.430883601345126e-18,
+                            1.0557247676224753e-17,
+                            -7.531283869510967e-07
+                        ],
+                        "orientation": [
+                            1.0,
+                            1.240349850120545e-17,
+                            5.226179245524338e-18,
+                            -1.0624175394048277e-20
+                        ],
+                        "class": "Table",
+                        "materials": [
+                            "wood"
+                        ]
+                    },
+                    {
+                        "name": "realism_painting",
+                        "xml_path": "obj/meshes/paintings/painting.xml",
+                        "position": [
+                            -0.014075810942536036,
+                            -0.08332092359519916,
+                            0.78
+                        ],
+                        "orientation": [
+                            1.0,
+                            0.0,
+                            0.0,
+                            0.0
+                        ],
+                        "class": "Painting",
+                        "style": "Realism",
+                        "specific_painting": "Morning in a Pine Forest"
+                    }
+                ],
+                "scene": {
+                    "name": "default",
+                    "position": [
+                        0.0,
+                        0.0,
+                        0.0
+                    ],
+                    "orientation": [
+                        1.0,
+                        0.0,
+                        0.0,
+                        0.0
+                    ],
+                    "floor_textures": [
+                        "floorplane"
+                    ]
+                },
+                "instructions": [
+                    "select the painting."
+                ],
+                "conditions": {
+                    "press_entity": {
+                        "target_entity": "realism_painting",
+                        "robot": "robot"
+                    }
+                },
+                "target_entity": "realism_painting",
+                "target_container": null
+            }
+        },
+        {
+            "task": {
+                "components": [
+                    {
+                        "name": "table",
+                        "xml_path": "obj/meshes/table/table.xml",
+                        "position": [
+                            -5.430883601345126e-18,
+                            1.0557247676224753e-17,
+                            -7.531283869510967e-07
+                        ],
+                        "orientation": [
+                            1.0,
+                            1.240349850120545e-17,
+                            5.226179245524338e-18,
+                            -1.0624175394048277e-20
+                        ],
+                        "class": "Table",
+                        "materials": [
+                            "wood"
+                        ]
+                    },
+                    {
+                        "name": "expressionism_painting",
+                        "xml_path": "obj/meshes/paintings/painting.xml",
+                        "position": [
+                            0.3752234817238284,
+                            -0.06954334750507438,
+                            0.78
+                        ],
+                        "orientation": [
+                            1.0,
+                            0.0,
+                            0.0,
+                            0.0
+                        ],
+                        "class": "Painting",
+                        "style": "Expressionism",
+                        "specific_painting": "Blaues Pferdchen"
+                    }
+                ],
+                "scene": {
+                    "name": "default",
+                    "position": [
+                        0.0,
+                        0.0,
+                        0.0
+                    ],
+                    "orientation": [
+                        1.0,
+                        0.0,
+                        0.0,
+                        0.0
+                    ],
+                    "floor_textures": [
+                        "floorplane"
+                    ]
+                },
+                "instructions": [
+                    "select the painting."
+                ],
+                "conditions": {
+                    "press_entity": {
+                        "target_entity": "expressionism_painting",
+                        "robot": "robot"
+                    }
+                },
+                "target_entity": "expressionism_painting",
+                "target_container": null
+            }
+        },
+        {
+            "task": {
+                "components": [
+                    {
+                        "name": "table",
+                        "xml_path": "obj/meshes/table/table.xml",
+                        "position": [
+                            -5.430883601345126e-18,
+                            1.0557247676224753e-17,
+                            -7.531283869510967e-07
+                        ],
+                        "orientation": [
+                            1.0,
+                            1.240349850120545e-17,
+                            5.226179245524338e-18,
+                            -1.0624175394048277e-20
+                        ],
+                        "class": "Table",
+                        "materials": [
+                            "wood"
+                        ]
+                    },
+                    {
+                        "name": "baroque_painting",
+                        "xml_path": "obj/meshes/paintings/painting.xml",
+                        "position": [
+                            0.46136351973663614,
+                            0.0020301615252461547,
+                            0.78
+                        ],
+                        "orientation": [
+                            1.0,
+                            0.0,
+                            0.0,
+                            0.0
+                        ],
+                        "class": "Painting",
+                        "style": "Baroque",
+                        "specific_painting": "Judith Slaying Holofernes"
+                    }
+                ],
+                "scene": {
+                    "name": "default",
+                    "position": [
+                        0.0,
+                        0.0,
+                        0.0
+                    ],
+                    "orientation": [
+                        1.0,
+                        0.0,
+                        0.0,
+                        0.0
+                    ],
+                    "floor_textures": [
+                        "floorplane"
+                    ]
+                },
+                "instructions": [
+                    "select the painting."
+                ],
+                "conditions": {
+                    "press_entity": {
+                        "target_entity": "baroque_painting",
+                        "robot": "robot"
+                    }
+                },
+                "target_entity": "baroque_painting",
+                "target_container": null
+            }
+        },
+        {
+            "task": {
+                "components": [
+                    {
+                        "name": "table",
+                        "xml_path": "obj/meshes/table/table.xml",
+                        "position": [
+                            -5.430883601345126e-18,
+                            1.0557247676224753e-17,
+                            -7.531283869510967e-07
+                        ],
+                        "orientation": [
+                            1.0,
+                            1.240349850120545e-17,
+                            5.226179245524338e-18,
+                            -1.0624175394048277e-20
+                        ],
+                        "class": "Table",
+                        "materials": [
+                            "wood"
+                        ]
+                    },
+                    {
+                        "name": "rococo_painting",
+                        "xml_path": "obj/meshes/paintings/painting.xml",
+                        "position": [
+                            0.3778110341597651,
+                            0.04610310680174018,
+                            0.78
+                        ],
+                        "orientation": [
+                            1.0,
+                            0.0,
+                            0.0,
+                            0.0
+                        ],
+                        "class": "Painting",
+                        "style": "Rococo",
+                        "specific_painting": "The Toilet of Venus"
+                    }
+                ],
+                "scene": {
+                    "name": "default",
+                    "position": [
+                        0.0,
+                        0.0,
+                        0.0
+                    ],
+                    "orientation": [
+                        1.0,
+                        0.0,
+                        0.0,
+                        0.0
+                    ],
+                    "floor_textures": [
+                        "floorplane"
+                    ]
+                },
+                "instructions": [
+                    "select the painting."
+                ],
+                "conditions": {
+                    "press_entity": {
+                        "target_entity": "rococo_painting",
+                        "robot": "robot"
+                    }
+                },
+                "target_entity": "rococo_painting",
+                "target_container": null
+            }
+        },
+        {
+            "task": {
+                "components": [
+                    {
+                        "name": "table",
+                        "xml_path": "obj/meshes/table/table.xml",
+                        "position": [
+                            -5.430883601345126e-18,
+                            1.0557247676224753e-17,
+                            -7.531283869510967e-07
+                        ],
+                        "orientation": [
+                            1.0,
+                            1.240349850120545e-17,
+                            5.226179245524338e-18,
+                            -1.0624175394048277e-20
+                        ],
+                        "class": "Table",
+                        "materials": [
+                            "wood"
+                        ]
+                    },
+                    {
+                        "name": "neoclassicism_painting",
+                        "xml_path": "obj/meshes/paintings/painting.xml",
+                        "position": [
+                            -0.38486543063535117,
+                            -0.014318073490744217,
+                            0.78
+                        ],
+                        "orientation": [
+                            1.0,
+                            0.0,
+                            0.0,
+                            0.0
+                        ],
+                        "class": "Painting",
+                        "style": "Neoclassicism",
+                        "specific_painting": "Napol\u00e9on Ier sur le tr\u00f4ne imp\u00e9rial"
+                    }
+                ],
+                "scene": {
+                    "name": "default",
+                    "position": [
+                        0.0,
+                        0.0,
+                        0.0
+                    ],
+                    "orientation": [
+                        1.0,
+                        0.0,
+                        0.0,
+                        0.0
+                    ],
+                    "floor_textures": [
+                        "floorplane"
+                    ]
+                },
+                "instructions": [
+                    "select the painting."
+                ],
+                "conditions": {
+                    "press_entity": {
+                        "target_entity": "neoclassicism_painting",
+                        "robot": "robot"
+                    }
+                },
+                "target_entity": "neoclassicism_painting",
+                "target_container": null
+            }
+        },
+        {
+            "task": {
+                "components": [
+                    {
+                        "name": "table",
+                        "xml_path": "obj/meshes/table/table.xml",
+                        "position": [
+                            -5.430883601345126e-18,
+                            1.0557247676224753e-17,
+                            -7.531283869510967e-07
+                        ],
+                        "orientation": [
+                            1.0,
+                            1.240349850120545e-17,
+                            5.226179245524338e-18,
+                            -1.0624175394048277e-20
+                        ],
+                        "class": "Table",
+                        "materials": [
+                            "wood"
+                        ]
+                    },
+                    {
+                        "name": "minimalism_painting",
+                        "xml_path": "obj/meshes/paintings/painting.xml",
+                        "position": [
+                            -0.042881266586624965,
+                            0.03710502614752742,
+                            0.78
+                        ],
+                        "orientation": [
+                            1.0,
+                            0.0,
+                            0.0,
+                            0.0
+                        ],
+                        "class": "Painting",
+                        "style": "Minimalism",
+                        "specific_painting": "Die Fahne Hoch!"
+                    }
+                ],
+                "scene": {
+                    "name": "default",
+                    "position": [
+                        0.0,
+                        0.0,
+                        0.0
+                    ],
+                    "orientation": [
+                        1.0,
+                        0.0,
+                        0.0,
+                        0.0
+                    ],
+                    "floor_textures": [
+                        "floorplane"
+                    ]
+                },
+                "instructions": [
+                    "select the painting."
+                ],
+                "conditions": {
+                    "press_entity": {
+                        "target_entity": "minimalism_painting",
+                        "robot": "robot"
+                    }
+                },
+                "target_entity": "minimalism_painting",
+                "target_container": null
+            }
+        },
+        {
+            "task": {
+                "components": [
+                    {
+                        "name": "table",
+                        "xml_path": "obj/meshes/table/table.xml",
+                        "position": [
+                            -5.430883601345126e-18,
+                            1.0557247676224753e-17,
+                            -7.531283869510967e-07
+                        ],
+                        "orientation": [
+                            1.0,
+                            1.240349850120545e-17,
+                            5.226179245524338e-18,
+                            -1.0624175394048277e-20
+                        ],
+                        "class": "Table",
+                        "materials": [
+                            "wood"
+                        ]
+                    },
+                    {
+                        "name": "romanticism_painting",
+                        "xml_path": "obj/meshes/paintings/painting.xml",
+                        "position": [
+                            0.006517250400708954,
+                            -0.08178641195675176,
+                            0.78
+                        ],
+                        "orientation": [
+                            1.0,
+                            0.0,
+                            0.0,
+                            0.0
+                        ],
+                        "class": "Painting",
+                        "style": "Romanticism",
+                        "specific_painting": "The Fighting Temeraire"
+                    }
+                ],
+                "scene": {
+                    "name": "default",
+                    "position": [
+                        0.0,
+                        0.0,
+                        0.0
+                    ],
+                    "orientation": [
+                        1.0,
+                        0.0,
+                        0.0,
+                        0.0
+                    ],
+                    "floor_textures": [
+                        "floorplane"
+                    ]
+                },
+                "instructions": [
+                    "select the painting."
+                ],
+                "conditions": {
+                    "press_entity": {
+                        "target_entity": "romanticism_painting",
+                        "robot": "robot"
+                    }
+                },
+                "target_entity": "romanticism_painting",
+                "target_container": null
+            }
+        },
+        {
+            "task": {
+                "components": [
+                    {
+                        "name": "table",
+                        "xml_path": "obj/meshes/table/table.xml",
+                        "position": [
+                            -5.430883601345126e-18,
+                            1.0557247676224753e-17,
+                            -7.531283869510967e-07
+                        ],
+                        "orientation": [
+                            1.0,
+                            1.240349850120545e-17,
+                            5.226179245524338e-18,
+                            -1.0624175394048277e-20
+                        ],
+                        "class": "Table",
+                        "materials": [
+                            "wood"
+                        ]
+                    },
+                    {
+                        "name": "minimalism_painting",
+                        "xml_path": "obj/meshes/paintings/painting.xml",
+                        "position": [
+                            0.02029534293775815,
+                            0.040701287940685366,
+                            0.78
+                        ],
+                        "orientation": [
+                            1.0,
+                            0.0,
+                            0.0,
+                            0.0
+                        ],
+                        "class": "Painting",
+                        "style": "Minimalism",
+                        "specific_painting": "Group IV, The Ten Largest, No. 7, Adulthood"
+                    }
+                ],
+                "scene": {
+                    "name": "default",
+                    "position": [
+                        0.0,
+                        0.0,
+                        0.0
+                    ],
+                    "orientation": [
+                        1.0,
+                        0.0,
+                        0.0,
+                        0.0
+                    ],
+                    "floor_textures": [
+                        "floorplane"
+                    ]
+                },
+                "instructions": [
+                    "select the painting."
+                ],
+                "conditions": {
+                    "press_entity": {
+                        "target_entity": "minimalism_painting",
+                        "robot": "robot"
+                    }
+                },
+                "target_entity": "minimalism_painting",
+                "target_container": null
+            }
+        },
+        {
+            "task": {
+                "components": [
+                    {
+                        "name": "table",
+                        "xml_path": "obj/meshes/table/table.xml",
+                        "position": [
+                            -5.430883601345126e-18,
+                            1.0557247676224753e-17,
+                            -7.531283869510967e-07
+                        ],
+                        "orientation": [
+                            1.0,
+                            1.240349850120545e-17,
+                            5.226179245524338e-18,
+                            -1.0624175394048277e-20
+                        ],
+                        "class": "Table",
+                        "materials": [
+                            "wood"
+                        ]
+                    },
+                    {
+                        "name": "romanticism_painting",
+                        "xml_path": "obj/meshes/paintings/painting.xml",
+                        "position": [
+                            0.02274533849193521,
+                            0.059930401767546396,
+                            0.78
+                        ],
+                        "orientation": [
+                            1.0,
+                            0.0,
+                            0.0,
+                            0.0
+                        ],
+                        "class": "Painting",
+                        "style": "Romanticism",
+                        "specific_painting": "The Slave Ship"
+                    }
+                ],
+                "scene": {
+                    "name": "default",
+                    "position": [
+                        0.0,
+                        0.0,
+                        0.0
+                    ],
+                    "orientation": [
+                        1.0,
+                        0.0,
+                        0.0,
+                        0.0
+                    ],
+                    "floor_textures": [
+                        "floorplane"
+                    ]
+                },
+                "instructions": [
+                    "select the painting."
+                ],
+                "conditions": {
+                    "press_entity": {
+                        "target_entity": "romanticism_painting",
+                        "robot": "robot"
+                    }
+                },
+                "target_entity": "romanticism_painting",
+                "target_container": null
+            }
+        },
+        {
+            "task": {
+                "components": [
+                    {
+                        "name": "table",
+                        "xml_path": "obj/meshes/table/table.xml",
+                        "position": [
+                            -5.430883601345126e-18,
+                            1.0557247676224753e-17,
+                            -7.531283869510967e-07
+                        ],
+                        "orientation": [
+                            1.0,
+                            1.240349850120545e-17,
+                            5.226179245524338e-18,
+                            -1.0624175394048277e-20
+                        ],
+                        "class": "Table",
+                        "materials": [
+                            "wood"
+                        ]
+                    },
+                    {
+                        "name": "neoclassicism_painting",
+                        "xml_path": "obj/meshes/paintings/painting.xml",
+                        "position": [
+                            0.004487962692227808,
+                            -0.0007947063889786263,
+                            0.78
+                        ],
+                        "orientation": [
+                            1.0,
+                            0.0,
+                            0.0,
+                            0.0
+                        ],
+                        "class": "Painting",
+                        "style": "Neoclassicism",
+                        "specific_painting": "La Mort de Marat or Marat Assassin\u00e9"
+                    }
+                ],
+                "scene": {
+                    "name": "default",
+                    "position": [
+                        0.0,
+                        0.0,
+                        0.0
+                    ],
+                    "orientation": [
+                        1.0,
+                        0.0,
+                        0.0,
+                        0.0
+                    ],
+                    "floor_textures": [
+                        "floorplane"
+                    ]
+                },
+                "instructions": [
+                    "select the painting."
+                ],
+                "conditions": {
+                    "press_entity": {
+                        "target_entity": "neoclassicism_painting",
+                        "robot": "robot"
+                    }
+                },
+                "target_entity": "neoclassicism_painting",
+                "target_container": null
+            }
+        },
+        {
+            "task": {
+                "components": [
+                    {
+                        "name": "table",
+                        "xml_path": "obj/meshes/table/table.xml",
+                        "position": [
+                            -5.430883601345126e-18,
+                            1.0557247676224753e-17,
+                            -7.531283869510967e-07
+                        ],
+                        "orientation": [
+                            1.0,
+                            1.240349850120545e-17,
+                            5.226179245524338e-18,
+                            -1.0624175394048277e-20
+                        ],
+                        "class": "Table",
+                        "materials": [
+                            "wood"
+                        ]
+                    },
+                    {
+                        "name": "art nouveau_painting",
+                        "xml_path": "obj/meshes/paintings/painting.xml",
+                        "position": [
+                            0.4006448552230045,
+                            -0.04707165914159163,
+                            0.78
+                        ],
+                        "orientation": [
+                            1.0,
+                            0.0,
+                            0.0,
+                            0.0
+                        ],
+                        "class": "Painting",
+                        "style": "Art Nouveau",
+                        "specific_painting": "Der Kuss"
+                    }
+                ],
+                "scene": {
+                    "name": "default",
+                    "position": [
+                        0.0,
+                        0.0,
+                        0.0
+                    ],
+                    "orientation": [
+                        1.0,
+                        0.0,
+                        0.0,
+                        0.0
+                    ],
+                    "floor_textures": [
+                        "floorplane"
+                    ]
+                },
+                "instructions": [
+                    "select the painting."
+                ],
+                "conditions": {
+                    "press_entity": {
+                        "target_entity": "art nouveau_painting",
+                        "robot": "robot"
+                    }
+                },
+                "target_entity": "art nouveau_painting",
+                "target_container": null
+            }
+        },
+        {
+            "task": {
+                "components": [
+                    {
+                        "name": "table",
+                        "xml_path": "obj/meshes/table/table.xml",
+                        "position": [
+                            -5.430883601345126e-18,
+                            1.0557247676224753e-17,
+                            -7.531283869510967e-07
+                        ],
+                        "orientation": [
+                            1.0,
+                            1.240349850120545e-17,
+                            5.226179245524338e-18,
+                            -1.0624175394048277e-20
+                        ],
+                        "class": "Table",
+                        "materials": [
+                            "wood"
+                        ]
+                    },
+                    {
+                        "name": "symbolism_painting",
+                        "xml_path": "obj/meshes/paintings/painting.xml",
+                        "position": [
+                            0.4253616094957647,
+                            0.028703291087758154,
+                            0.78
+                        ],
+                        "orientation": [
+                            1.0,
+                            0.0,
+                            0.0,
+                            0.0
+                        ],
+                        "class": "Painting",
+                        "style": "Symbolism",
+                        "specific_painting": "Le Christ jaune"
+                    }
+                ],
+                "scene": {
+                    "name": "default",
+                    "position": [
+                        0.0,
+                        0.0,
+                        0.0
+                    ],
+                    "orientation": [
+                        1.0,
+                        0.0,
+                        0.0,
+                        0.0
+                    ],
+                    "floor_textures": [
+                        "floorplane"
+                    ]
+                },
+                "instructions": [
+                    "select the painting."
+                ],
+                "conditions": {
+                    "press_entity": {
+                        "target_entity": "symbolism_painting",
+                        "robot": "robot"
+                    }
+                },
+                "target_entity": "symbolism_painting",
+                "target_container": null
+            }
+        },
+        {
+            "task": {
+                "components": [
+                    {
+                        "name": "table",
+                        "xml_path": "obj/meshes/table/table.xml",
+                        "position": [
+                            -5.430883601345126e-18,
+                            1.0557247676224753e-17,
+                            -7.531283869510967e-07
+                        ],
+                        "orientation": [
+                            1.0,
+                            1.240349850120545e-17,
+                            5.226179245524338e-18,
+                            -1.0624175394048277e-20
+                        ],
+                        "class": "Table",
+                        "materials": [
+                            "wood"
+                        ]
+                    },
+                    {
+                        "name": "rococo_painting",
+                        "xml_path": "obj/meshes/paintings/painting.xml",
+                        "position": [
+                            -0.4363667126468872,
+                            -0.0371772612141838,
+                            0.78
+                        ],
+                        "orientation": [
+                            1.0,
+                            0.0,
+                            0.0,
+                            0.0
+                        ],
+                        "class": "Painting",
+                        "style": "Rococo",
+                        "specific_painting": "Pierrot"
+                    }
+                ],
+                "scene": {
+                    "name": "default",
+                    "position": [
+                        0.0,
+                        0.0,
+                        0.0
+                    ],
+                    "orientation": [
+                        1.0,
+                        0.0,
+                        0.0,
+                        0.0
+                    ],
+                    "floor_textures": [
+                        "floorplane"
+                    ]
+                },
+                "instructions": [
+                    "select the painting."
+                ],
+                "conditions": {
+                    "press_entity": {
+                        "target_entity": "rococo_painting",
+                        "robot": "robot"
+                    }
+                },
+                "target_entity": "rococo_painting",
+                "target_container": null
+            }
+        },
+        {
+            "task": {
+                "components": [
+                    {
+                        "name": "table",
+                        "xml_path": "obj/meshes/table/table.xml",
+                        "position": [
+                            -5.430883601345126e-18,
+                            1.0557247676224753e-17,
+                            -7.531283869510967e-07
+                        ],
+                        "orientation": [
+                            1.0,
+                            1.240349850120545e-17,
+                            5.226179245524338e-18,
+                            -1.0624175394048277e-20
+                        ],
+                        "class": "Table",
+                        "materials": [
+                            "wood"
+                        ]
+                    },
+                    {
+                        "name": "minimalism_painting",
+                        "xml_path": "obj/meshes/paintings/painting.xml",
+                        "position": [
+                            0.34932418473956006,
+                            -0.10884249426323045,
+                            0.78
+                        ],
+                        "orientation": [
+                            1.0,
+                            0.0,
+                            0.0,
+                            0.0
+                        ],
+                        "class": "Painting",
+                        "style": "Minimalism",
+                        "specific_painting": "Group IV, The Ten Largest, No. 7, Adulthood"
+                    }
+                ],
+                "scene": {
+                    "name": "default",
+                    "position": [
+                        0.0,
+                        0.0,
+                        0.0
+                    ],
+                    "orientation": [
+                        1.0,
+                        0.0,
+                        0.0,
+                        0.0
+                    ],
+                    "floor_textures": [
+                        "floorplane"
+                    ]
+                },
+                "instructions": [
+                    "select the painting."
+                ],
+                "conditions": {
+                    "press_entity": {
+                        "target_entity": "minimalism_painting",
+                        "robot": "robot"
+                    }
+                },
+                "target_entity": "minimalism_painting",
+                "target_container": null
+            }
+        },
+        {
+            "task": {
+                "components": [
+                    {
+                        "name": "table",
+                        "xml_path": "obj/meshes/table/table.xml",
+                        "position": [
+                            -5.430883601345126e-18,
+                            1.0557247676224753e-17,
+                            -7.531283869510967e-07
+                        ],
+                        "orientation": [
+                            1.0,
+                            1.240349850120545e-17,
+                            5.226179245524338e-18,
+                            -1.0624175394048277e-20
+                        ],
+                        "class": "Table",
+                        "materials": [
+                            "wood"
+                        ]
+                    },
+                    {
+                        "name": "rococo_painting",
+                        "xml_path": "obj/meshes/paintings/painting.xml",
+                        "position": [
+                            0.34661646251478334,
+                            0.042898544810735004,
+                            0.78
+                        ],
+                        "orientation": [
+                            1.0,
+                            0.0,
+                            0.0,
+                            0.0
+                        ],
+                        "class": "Painting",
+                        "style": "Rococo",
+                        "specific_painting": "Mr and Mrs Andrews"
+                    }
+                ],
+                "scene": {
+                    "name": "default",
+                    "position": [
+                        0.0,
+                        0.0,
+                        0.0
+                    ],
+                    "orientation": [
+                        1.0,
+                        0.0,
+                        0.0,
+                        0.0
+                    ],
+                    "floor_textures": [
+                        "floorplane"
+                    ]
+                },
+                "instructions": [
+                    "select the painting."
+                ],
+                "conditions": {
+                    "press_entity": {
+                        "target_entity": "rococo_painting",
+                        "robot": "robot"
+                    }
+                },
+                "target_entity": "rococo_painting",
+                "target_container": null
+            }
+        },
+        {
+            "task": {
+                "components": [
+                    {
+                        "name": "table",
+                        "xml_path": "obj/meshes/table/table.xml",
+                        "position": [
+                            -5.430883601345126e-18,
+                            1.0557247676224753e-17,
+                            -7.531283869510967e-07
+                        ],
+                        "orientation": [
+                            1.0,
+                            1.240349850120545e-17,
+                            5.226179245524338e-18,
+                            -1.0624175394048277e-20
+                        ],
+                        "class": "Table",
+                        "materials": [
+                            "wood"
+                        ]
+                    },
+                    {
+                        "name": "realism_painting",
+                        "xml_path": "obj/meshes/paintings/painting.xml",
+                        "position": [
+                            -0.41434284490542483,
+                            -0.09982798645919147,
+                            0.78
+                        ],
+                        "orientation": [
+                            1.0,
+                            0.0,
+                            0.0,
+                            0.0
+                        ],
+                        "class": "Painting",
+                        "style": "Realism",
+                        "specific_painting": "\u0411\u043e\u044f\u0301\u0440\u044b\u043d\u044f \u041c\u043e\u0440\u043e\u0301\u0437\u043e\u0432\u0430"
+                    }
+                ],
+                "scene": {
+                    "name": "default",
+                    "position": [
+                        0.0,
+                        0.0,
+                        0.0
+                    ],
+                    "orientation": [
+                        1.0,
+                        0.0,
+                        0.0,
+                        0.0
+                    ],
+                    "floor_textures": [
+                        "floorplane"
+                    ]
+                },
+                "instructions": [
+                    "select the painting."
+                ],
+                "conditions": {
+                    "press_entity": {
+                        "target_entity": "realism_painting",
+                        "robot": "robot"
+                    }
+                },
+                "target_entity": "realism_painting",
+                "target_container": null
+            }
+        },
+        {
+            "task": {
+                "components": [
+                    {
+                        "name": "table",
+                        "xml_path": "obj/meshes/table/table.xml",
+                        "position": [
+                            -5.430883601345126e-18,
+                            1.0557247676224753e-17,
+                            -7.531283869510967e-07
+                        ],
+                        "orientation": [
+                            1.0,
+                            1.240349850120545e-17,
+                            5.226179245524338e-18,
+                            -1.0624175394048277e-20
+                        ],
+                        "class": "Table",
+                        "materials": [
+                            "wood"
+                        ]
+                    },
+                    {
+                        "name": "realism_painting",
+                        "xml_path": "obj/meshes/paintings/painting.xml",
+                        "position": [
+                            -0.023886461574676575,
+                            0.04818789802259629,
+                            0.78
+                        ],
+                        "orientation": [
+                            1.0,
+                            0.0,
+                            0.0,
+                            0.0
+                        ],
+                        "class": "Painting",
+                        "style": "Realism",
+                        "specific_painting": "The Woman in the Waves"
+                    }
+                ],
+                "scene": {
+                    "name": "default",
+                    "position": [
+                        0.0,
+                        0.0,
+                        0.0
+                    ],
+                    "orientation": [
+                        1.0,
+                        0.0,
+                        0.0,
+                        0.0
+                    ],
+                    "floor_textures": [
+                        "floorplane"
+                    ]
+                },
+                "instructions": [
+                    "select the painting."
+                ],
+                "conditions": {
+                    "press_entity": {
+                        "target_entity": "realism_painting",
+                        "robot": "robot"
+                    }
+                },
+                "target_entity": "realism_painting",
+                "target_container": null
+            }
+        },
+        {
+            "task": {
+                "components": [
+                    {
+                        "name": "table",
+                        "xml_path": "obj/meshes/table/table.xml",
+                        "position": [
+                            -5.430883601345126e-18,
+                            1.0557247676224753e-17,
+                            -7.531283869510967e-07
+                        ],
+                        "orientation": [
+                            1.0,
+                            1.240349850120545e-17,
+                            5.226179245524338e-18,
+                            -1.0624175394048277e-20
+                        ],
+                        "class": "Table",
+                        "materials": [
+                            "wood"
+                        ]
+                    },
+                    {
+                        "name": "ukiyo-e_painting",
+                        "xml_path": "obj/meshes/paintings/painting.xml",
+                        "position": [
+                            -0.07799977892721593,
+                            -0.06558562209603694,
+                            0.78
+                        ],
+                        "orientation": [
+                            1.0,
+                            0.0,
+                            0.0,
+                            0.0
+                        ],
+                        "class": "Painting",
+                        "style": "Ukiyo-e",
+                        "specific_painting": "\u6771\u6d77\u9053\u91d1\u8c37\u30ce\u4e0d\u4e8c"
+                    }
+                ],
+                "scene": {
+                    "name": "default",
+                    "position": [
+                        0.0,
+                        0.0,
+                        0.0
+                    ],
+                    "orientation": [
+                        1.0,
+                        0.0,
+                        0.0,
+                        0.0
+                    ],
+                    "floor_textures": [
+                        "floorplane"
+                    ]
+                },
+                "instructions": [
+                    "select the painting."
+                ],
+                "conditions": {
+                    "press_entity": {
+                        "target_entity": "ukiyo-e_painting",
+                        "robot": "robot"
+                    }
+                },
+                "target_entity": "ukiyo-e_painting",
+                "target_container": null
+            }
+        },
+        {
+            "task": {
+                "components": [
+                    {
+                        "name": "table",
+                        "xml_path": "obj/meshes/table/table.xml",
+                        "position": [
+                            -5.430883601345126e-18,
+                            1.0557247676224753e-17,
+                            -7.531283869510967e-07
+                        ],
+                        "orientation": [
+                            1.0,
+                            1.240349850120545e-17,
+                            5.226179245524338e-18,
+                            -1.0624175394048277e-20
+                        ],
+                        "class": "Table",
+                        "materials": [
+                            "wood"
+                        ]
+                    },
+                    {
+                        "name": "art nouveau_painting",
+                        "xml_path": "obj/meshes/paintings/painting.xml",
+                        "position": [
+                            -0.4017522732435429,
+                            -0.08794645091991252,
+                            0.78
+                        ],
+                        "orientation": [
+                            1.0,
+                            0.0,
+                            0.0,
+                            0.0
+                        ],
+                        "class": "Painting",
+                        "style": "Art Nouveau",
+                        "specific_painting": "Death and Life"
+                    }
+                ],
+                "scene": {
+                    "name": "default",
+                    "position": [
+                        0.0,
+                        0.0,
+                        0.0
+                    ],
+                    "orientation": [
+                        1.0,
+                        0.0,
+                        0.0,
+                        0.0
+                    ],
+                    "floor_textures": [
+                        "floorplane"
+                    ]
+                },
+                "instructions": [
+                    "select the painting."
+                ],
+                "conditions": {
+                    "press_entity": {
+                        "target_entity": "art nouveau_painting",
+                        "robot": "robot"
+                    }
+                },
+                "target_entity": "art nouveau_painting",
+                "target_container": null
+            }
+        },
+        {
+            "task": {
+                "components": [
+                    {
+                        "name": "table",
+                        "xml_path": "obj/meshes/table/table.xml",
+                        "position": [
+                            -5.430883601345126e-18,
+                            1.0557247676224753e-17,
+                            -7.531283869510967e-07
+                        ],
+                        "orientation": [
+                            1.0,
+                            1.240349850120545e-17,
+                            5.226179245524338e-18,
+                            -1.0624175394048277e-20
+                        ],
+                        "class": "Table",
+                        "materials": [
+                            "wood"
+                        ]
+                    },
+                    {
+                        "name": "rococo_painting",
+                        "xml_path": "obj/meshes/paintings/painting.xml",
+                        "position": [
+                            -0.021323561867769306,
+                            0.03939099818341939,
+                            0.78
+                        ],
+                        "orientation": [
+                            1.0,
+                            0.0,
+                            0.0,
+                            0.0
+                        ],
+                        "class": "Painting",
+                        "style": "Rococo",
+                        "specific_painting": "The Blue Boy"
+                    }
+                ],
+                "scene": {
+                    "name": "default",
+                    "position": [
+                        0.0,
+                        0.0,
+                        0.0
+                    ],
+                    "orientation": [
+                        1.0,
+                        0.0,
+                        0.0,
+                        0.0
+                    ],
+                    "floor_textures": [
+                        "floorplane"
+                    ]
+                },
+                "instructions": [
+                    "select the painting."
+                ],
+                "conditions": {
+                    "press_entity": {
+                        "target_entity": "rococo_painting",
+                        "robot": "robot"
+                    }
+                },
+                "target_entity": "rococo_painting",
+                "target_container": null
+            }
+        },
+        {
+            "task": {
+                "components": [
+                    {
+                        "name": "table",
+                        "xml_path": "obj/meshes/table/table.xml",
+                        "position": [
+                            -5.430883601345126e-18,
+                            1.0557247676224753e-17,
+                            -7.531283869510967e-07
+                        ],
+                        "orientation": [
+                            1.0,
+                            1.240349850120545e-17,
+                            5.226179245524338e-18,
+                            -1.0624175394048277e-20
+                        ],
+                        "class": "Table",
+                        "materials": [
+                            "wood"
+                        ]
+                    },
+                    {
+                        "name": "expressionism_painting",
+                        "xml_path": "obj/meshes/paintings/painting.xml",
+                        "position": [
+                            -0.08285791426720432,
+                            -0.10326655539126763,
+                            0.78
+                        ],
+                        "orientation": [
+                            1.0,
+                            0.0,
+                            0.0,
+                            0.0
+                        ],
+                        "class": "Painting",
+                        "style": "Expressionism",
+                        "specific_painting": "Nu couch\u00e9"
+                    }
+                ],
+                "scene": {
+                    "name": "default",
+                    "position": [
+                        0.0,
+                        0.0,
+                        0.0
+                    ],
+                    "orientation": [
+                        1.0,
+                        0.0,
+                        0.0,
+                        0.0
+                    ],
+                    "floor_textures": [
+                        "floorplane"
+                    ]
+                },
+                "instructions": [
+                    "select the painting."
+                ],
+                "conditions": {
+                    "press_entity": {
+                        "target_entity": "expressionism_painting",
+                        "robot": "robot"
+                    }
+                },
+                "target_entity": "expressionism_painting",
+                "target_container": null
+            }
+        },
+        {
+            "task": {
+                "components": [
+                    {
+                        "name": "table",
+                        "xml_path": "obj/meshes/table/table.xml",
+                        "position": [
+                            -5.430883601345126e-18,
+                            1.0557247676224753e-17,
+                            -7.531283869510967e-07
+                        ],
+                        "orientation": [
+                            1.0,
+                            1.240349850120545e-17,
+                            5.226179245524338e-18,
+                            -1.0624175394048277e-20
+                        ],
+                        "class": "Table",
+                        "materials": [
+                            "wood"
+                        ]
+                    },
+                    {
+                        "name": "art nouveau_painting",
+                        "xml_path": "obj/meshes/paintings/painting.xml",
+                        "position": [
+                            -0.014864315743925237,
+                            -0.07186260624748991,
+                            0.78
+                        ],
+                        "orientation": [
+                            1.0,
+                            0.0,
+                            0.0,
+                            0.0
+                        ],
+                        "class": "Painting",
+                        "style": "Art Nouveau",
+                        "specific_painting": "Der Kuss"
+                    }
+                ],
+                "scene": {
+                    "name": "default",
+                    "position": [
+                        0.0,
+                        0.0,
+                        0.0
+                    ],
+                    "orientation": [
+                        1.0,
+                        0.0,
+                        0.0,
+                        0.0
+                    ],
+                    "floor_textures": [
+                        "floorplane"
+                    ]
+                },
+                "instructions": [
+                    "select the painting."
+                ],
+                "conditions": {
+                    "press_entity": {
+                        "target_entity": "art nouveau_painting",
+                        "robot": "robot"
+                    }
+                },
+                "target_entity": "art nouveau_painting",
+                "target_container": null
+            }
+        },
+        {
+            "task": {
+                "components": [
+                    {
+                        "name": "table",
+                        "xml_path": "obj/meshes/table/table.xml",
+                        "position": [
+                            -5.430883601345126e-18,
+                            1.0557247676224753e-17,
+                            -7.531283869510967e-07
+                        ],
+                        "orientation": [
+                            1.0,
+                            1.240349850120545e-17,
+                            5.226179245524338e-18,
+                            -1.0624175394048277e-20
+                        ],
+                        "class": "Table",
+                        "materials": [
+                            "wood"
+                        ]
+                    },
+                    {
+                        "name": "ukiyo-e_painting",
+                        "xml_path": "obj/meshes/paintings/painting.xml",
+                        "position": [
+                            -0.3519655702638979,
+                            0.005869880948852102,
+                            0.78
+                        ],
+                        "orientation": [
+                            1.0,
+                            0.0,
+                            0.0,
+                            0.0
+                        ],
+                        "class": "Painting",
+                        "style": "Ukiyo-e",
+                        "specific_painting": "\u6b66\u5dde\u5343\u4f4f"
+                    }
+                ],
+                "scene": {
+                    "name": "default",
+                    "position": [
+                        0.0,
+                        0.0,
+                        0.0
+                    ],
+                    "orientation": [
+                        1.0,
+                        0.0,
+                        0.0,
+                        0.0
+                    ],
+                    "floor_textures": [
+                        "floorplane"
+                    ]
+                },
+                "instructions": [
+                    "select the painting."
+                ],
+                "conditions": {
+                    "press_entity": {
+                        "target_entity": "ukiyo-e_painting",
+                        "robot": "robot"
+                    }
+                },
+                "target_entity": "ukiyo-e_painting",
+                "target_container": null
+            }
+        },
+        {
+            "task": {
+                "components": [
+                    {
+                        "name": "table",
+                        "xml_path": "obj/meshes/table/table.xml",
+                        "position": [
+                            -5.430883601345126e-18,
+                            1.0557247676224753e-17,
+                            -7.531283869510967e-07
+                        ],
+                        "orientation": [
+                            1.0,
+                            1.240349850120545e-17,
+                            5.226179245524338e-18,
+                            -1.0624175394048277e-20
+                        ],
+                        "class": "Table",
+                        "materials": [
+                            "wood"
+                        ]
+                    },
+                    {
+                        "name": "ukiyo-e_painting",
+                        "xml_path": "obj/meshes/paintings/painting.xml",
+                        "position": [
+                            0.34231892533168967,
+                            0.004497181750912953,
+                            0.78
+                        ],
+                        "orientation": [
+                            1.0,
+                            0.0,
+                            0.0,
+                            0.0
+                        ],
+                        "class": "Painting",
+                        "style": "Ukiyo-e",
+                        "specific_painting": "Itsukushima in Aki Province"
+                    }
+                ],
+                "scene": {
+                    "name": "default",
+                    "position": [
+                        0.0,
+                        0.0,
+                        0.0
+                    ],
+                    "orientation": [
+                        1.0,
+                        0.0,
+                        0.0,
+                        0.0
+                    ],
+                    "floor_textures": [
+                        "floorplane"
+                    ]
+                },
+                "instructions": [
+                    "select the painting."
+                ],
+                "conditions": {
+                    "press_entity": {
+                        "target_entity": "ukiyo-e_painting",
+                        "robot": "robot"
+                    }
+                },
+                "target_entity": "ukiyo-e_painting",
+                "target_container": null
+            }
+        },
+        {
+            "task": {
+                "components": [
+                    {
+                        "name": "table",
+                        "xml_path": "obj/meshes/table/table.xml",
+                        "position": [
+                            -5.430883601345126e-18,
+                            1.0557247676224753e-17,
+                            -7.531283869510967e-07
+                        ],
+                        "orientation": [
+                            1.0,
+                            1.240349850120545e-17,
+                            5.226179245524338e-18,
+                            -1.0624175394048277e-20
+                        ],
+                        "class": "Table",
+                        "materials": [
+                            "wood"
+                        ]
+                    },
+                    {
+                        "name": "realism_painting",
+                        "xml_path": "obj/meshes/paintings/painting.xml",
+                        "position": [
+                            -0.01859779870818401,
+                            -0.0375821563542542,
+                            0.78
+                        ],
+                        "orientation": [
+                            1.0,
+                            0.0,
+                            0.0,
+                            0.0
+                        ],
+                        "class": "Painting",
+                        "style": "Realism",
+                        "specific_painting": "Le D\u00e9jeuner sur l\u2019herbe"
+                    }
+                ],
+                "scene": {
+                    "name": "default",
+                    "position": [
+                        0.0,
+                        0.0,
+                        0.0
+                    ],
+                    "orientation": [
+                        1.0,
+                        0.0,
+                        0.0,
+                        0.0
+                    ],
+                    "floor_textures": [
+                        "floorplane"
+                    ]
+                },
+                "instructions": [
+                    "select the painting."
+                ],
+                "conditions": {
+                    "press_entity": {
+                        "target_entity": "realism_painting",
+                        "robot": "robot"
+                    }
+                },
+                "target_entity": "realism_painting",
+                "target_container": null
+            }
+        },
+        {
+            "task": {
+                "components": [
+                    {
+                        "name": "table",
+                        "xml_path": "obj/meshes/table/table.xml",
+                        "position": [
+                            -5.430883601345126e-18,
+                            1.0557247676224753e-17,
+                            -7.531283869510967e-07
+                        ],
+                        "orientation": [
+                            1.0,
+                            1.240349850120545e-17,
+                            5.226179245524338e-18,
+                            -1.0624175394048277e-20
+                        ],
+                        "class": "Table",
+                        "materials": [
+                            "wood"
+                        ]
+                    },
+                    {
+                        "name": "realism_painting",
+                        "xml_path": "obj/meshes/paintings/painting.xml",
+                        "position": [
+                            0.41529862791083616,
+                            0.049675962781281474,
+                            0.78
+                        ],
+                        "orientation": [
+                            1.0,
+                            0.0,
+                            0.0,
+                            0.0
+                        ],
+                        "class": "Painting",
+                        "style": "Realism",
+                        "specific_painting": "De Aardappeleters"
+                    }
+                ],
+                "scene": {
+                    "name": "default",
+                    "position": [
+                        0.0,
+                        0.0,
+                        0.0
+                    ],
+                    "orientation": [
+                        1.0,
+                        0.0,
+                        0.0,
+                        0.0
+                    ],
+                    "floor_textures": [
+                        "floorplane"
+                    ]
+                },
+                "instructions": [
+                    "select the painting."
+                ],
+                "conditions": {
+                    "press_entity": {
+                        "target_entity": "realism_painting",
+                        "robot": "robot"
+                    }
+                },
+                "target_entity": "realism_painting",
+                "target_container": null
+            }
+        },
+        {
+            "task": {
+                "components": [
+                    {
+                        "name": "table",
+                        "xml_path": "obj/meshes/table/table.xml",
+                        "position": [
+                            -5.430883601345126e-18,
+                            1.0557247676224753e-17,
+                            -7.531283869510967e-07
+                        ],
+                        "orientation": [
+                            1.0,
+                            1.240349850120545e-17,
+                            5.226179245524338e-18,
+                            -1.0624175394048277e-20
+                        ],
+                        "class": "Table",
+                        "materials": [
+                            "wood"
+                        ]
+                    },
+                    {
+                        "name": "expressionism_painting",
+                        "xml_path": "obj/meshes/paintings/painting.xml",
+                        "position": [
+                            -0.4724026264975934,
+                            0.03767096796087804,
+                            0.78
+                        ],
+                        "orientation": [
+                            1.0,
+                            0.0,
+                            0.0,
+                            0.0
+                        ],
+                        "class": "Painting",
+                        "style": "Expressionism",
+                        "specific_painting": "Portrait de l'\u00e9diteur Eduard Kosmack"
+                    }
+                ],
+                "scene": {
+                    "name": "default",
+                    "position": [
+                        0.0,
+                        0.0,
+                        0.0
+                    ],
+                    "orientation": [
+                        1.0,
+                        0.0,
+                        0.0,
+                        0.0
+                    ],
+                    "floor_textures": [
+                        "floorplane"
+                    ]
+                },
+                "instructions": [
+                    "select the painting."
+                ],
+                "conditions": {
+                    "press_entity": {
+                        "target_entity": "expressionism_painting",
+                        "robot": "robot"
+                    }
+                },
+                "target_entity": "expressionism_painting",
+                "target_container": null
+            }
+        },
+        {
+            "task": {
+                "components": [
+                    {
+                        "name": "table",
+                        "xml_path": "obj/meshes/table/table.xml",
+                        "position": [
+                            -5.430883601345126e-18,
+                            1.0557247676224753e-17,
+                            -7.531283869510967e-07
+                        ],
+                        "orientation": [
+                            1.0,
+                            1.240349850120545e-17,
+                            5.226179245524338e-18,
+                            -1.0624175394048277e-20
+                        ],
+                        "class": "Table",
+                        "materials": [
+                            "wood"
+                        ]
+                    },
+                    {
+                        "name": "expressionism_painting",
+                        "xml_path": "obj/meshes/paintings/painting.xml",
+                        "position": [
+                            0.4176326694027307,
+                            -0.003495591001365733,
+                            0.78
+                        ],
+                        "orientation": [
+                            1.0,
+                            0.0,
+                            0.0,
+                            0.0
+                        ],
+                        "class": "Painting",
+                        "style": "Expressionism",
+                        "specific_painting": "Blaues Pferdchen"
+                    }
+                ],
+                "scene": {
+                    "name": "default",
+                    "position": [
+                        0.0,
+                        0.0,
+                        0.0
+                    ],
+                    "orientation": [
+                        1.0,
+                        0.0,
+                        0.0,
+                        0.0
+                    ],
+                    "floor_textures": [
+                        "floorplane"
+                    ]
+                },
+                "instructions": [
+                    "select the painting."
+                ],
+                "conditions": {
+                    "press_entity": {
+                        "target_entity": "expressionism_painting",
+                        "robot": "robot"
+                    }
+                },
+                "target_entity": "expressionism_painting",
+                "target_container": null
+            }
+        }
+    ]
+}

@@ -1,0 +1,2057 @@
+{
+    "select_leather_bag": [
+        {
+            "task": {
+                "components": [
+                    {
+                        "name": "table",
+                        "xml_path": "obj/meshes/table/table.xml",
+                        "position": [
+                            -5.430883601345126e-18,
+                            1.0557247676224753e-17,
+                            -7.531283869510967e-07
+                        ],
+                        "orientation": [
+                            1.0,
+                            1.240349850120545e-17,
+                            5.226179245524338e-18,
+                            -1.0624175394048277e-20
+                        ],
+                        "class": "Table",
+                        "materials": [
+                            "wood"
+                        ]
+                    },
+                    {
+                        "name": "button1",
+                        "xml_path": null,
+                        "position": [
+                            100,
+                            -0.1,
+                            0.8
+                        ],
+                        "orientation": [
+                            0.9999337765479993,
+                            0.0,
+                            0.0,
+                            -0.011508367323637211
+                        ],
+                        "class": "Button"
+                    },
+                    {
+                        "name": "bag1",
+                        "xml_path": "obj/meshes/bags/bag1/collision/leather_bag.xml",
+                        "position": [
+                            0.08217701239287256,
+                            -0.13812797174167782,
+                            0.83
+                        ],
+                        "orientation": [
+                            5.947226182962861e-17,
+                            0.9712557428155697,
+                            -0.2380384045648433,
+                            -1.4575648511223904e-17
+                        ],
+                        "class": "Bag"
+                    }
+                ],
+                "scene": {
+                    "name": "default",
+                    "position": [
+                        0.0,
+                        0.0,
+                        0.0
+                    ],
+                    "orientation": [
+                        1.0,
+                        0.0,
+                        0.0,
+                        0.0
+                    ],
+                    "floor_textures": [
+                        "floorplane"
+                    ]
+                },
+                "instructions": [
+                    "select vintage bag"
+                ],
+                "conditions": {
+                    "press_button": {
+                        "target_button": "button1"
+                    }
+                },
+                "target_entity": [
+                    "bag1"
+                ],
+                "target_container": null
+            }
+        },
+        {
+            "task": {
+                "components": [
+                    {
+                        "name": "table",
+                        "xml_path": "obj/meshes/table/table.xml",
+                        "position": [
+                            -5.430883601345126e-18,
+                            1.0557247676224753e-17,
+                            -7.531283869510967e-07
+                        ],
+                        "orientation": [
+                            1.0,
+                            1.240349850120545e-17,
+                            5.226179245524338e-18,
+                            -1.0624175394048277e-20
+                        ],
+                        "class": "Table",
+                        "materials": [
+                            "wood"
+                        ]
+                    },
+                    {
+                        "name": "button1",
+                        "xml_path": null,
+                        "position": [
+                            100,
+                            -0.1,
+                            0.8
+                        ],
+                        "orientation": [
+                            0.9999337765479993,
+                            0.0,
+                            0.0,
+                            -0.011508367323637211
+                        ],
+                        "class": "Button"
+                    },
+                    {
+                        "name": "bag1",
+                        "xml_path": "obj/meshes/bags/bag1/collision/leather_bag.xml",
+                        "position": [
+                            -0.2900834186828825,
+                            0.18796214352016344,
+                            0.83
+                        ],
+                        "orientation": [
+                            5.980790389578827e-17,
+                            0.976737193735024,
+                            0.21443986190685335,
+                            1.3130654524691419e-17
+                        ],
+                        "class": "Bag"
+                    }
+                ],
+                "scene": {
+                    "name": "default",
+                    "position": [
+                        0.0,
+                        0.0,
+                        0.0
+                    ],
+                    "orientation": [
+                        1.0,
+                        0.0,
+                        0.0,
+                        0.0
+                    ],
+                    "floor_textures": [
+                        "floorplane"
+                    ]
+                },
+                "instructions": [
+                    "select vintage bag"
+                ],
+                "conditions": {
+                    "press_button": {
+                        "target_button": "button1"
+                    }
+                },
+                "target_entity": [
+                    "bag1"
+                ],
+                "target_container": null
+            }
+        },
+        {
+            "task": {
+                "components": [
+                    {
+                        "name": "table",
+                        "xml_path": "obj/meshes/table/table.xml",
+                        "position": [
+                            -5.430883601345126e-18,
+                            1.0557247676224753e-17,
+                            -7.531283869510967e-07
+                        ],
+                        "orientation": [
+                            1.0,
+                            1.240349850120545e-17,
+                            5.226179245524338e-18,
+                            -1.0624175394048277e-20
+                        ],
+                        "class": "Table",
+                        "materials": [
+                            "wood"
+                        ]
+                    },
+                    {
+                        "name": "button1",
+                        "xml_path": null,
+                        "position": [
+                            100,
+                            -0.1,
+                            0.8
+                        ],
+                        "orientation": [
+                            0.9999337765479993,
+                            0.0,
+                            0.0,
+                            -0.011508367323637211
+                        ],
+                        "class": "Button"
+                    },
+                    {
+                        "name": "bag1",
+                        "xml_path": "obj/meshes/bags/bag1/collision/leather_bag.xml",
+                        "position": [
+                            0.06398146546030792,
+                            0.13769793659039903,
+                            0.83
+                        ],
+                        "orientation": [
+                            6.121636646303743e-17,
+                            0.999739133040786,
+                            0.0228400058418946,
+                            1.3985470023391535e-18
+                        ],
+                        "class": "Bag"
+                    }
+                ],
+                "scene": {
+                    "name": "default",
+                    "position": [
+                        0.0,
+                        0.0,
+                        0.0
+                    ],
+                    "orientation": [
+                        1.0,
+                        0.0,
+                        0.0,
+                        0.0
+                    ],
+                    "floor_textures": [
+                        "floorplane"
+                    ]
+                },
+                "instructions": [
+                    "select vintage bag"
+                ],
+                "conditions": {
+                    "press_button": {
+                        "target_button": "button1"
+                    }
+                },
+                "target_entity": [
+                    "bag1"
+                ],
+                "target_container": null
+            }
+        },
+        {
+            "task": {
+                "components": [
+                    {
+                        "name": "table",
+                        "xml_path": "obj/meshes/table/table.xml",
+                        "position": [
+                            -5.430883601345126e-18,
+                            1.0557247676224753e-17,
+                            -7.531283869510967e-07
+                        ],
+                        "orientation": [
+                            1.0,
+                            1.240349850120545e-17,
+                            5.226179245524338e-18,
+                            -1.0624175394048277e-20
+                        ],
+                        "class": "Table",
+                        "materials": [
+                            "wood"
+                        ]
+                    },
+                    {
+                        "name": "button1",
+                        "xml_path": null,
+                        "position": [
+                            100,
+                            -0.1,
+                            0.8
+                        ],
+                        "orientation": [
+                            0.9999337765479993,
+                            0.0,
+                            0.0,
+                            -0.011508367323637211
+                        ],
+                        "class": "Button"
+                    },
+                    {
+                        "name": "bag1",
+                        "xml_path": "obj/meshes/bags/bag1/collision/leather_bag.xml",
+                        "position": [
+                            0.2610434542726609,
+                            0.18951213247291926,
+                            0.83
+                        ],
+                        "orientation": [
+                            5.916856195284812e-17,
+                            0.9662959474363315,
+                            -0.25743376229259923,
+                            -1.5763271649204613e-17
+                        ],
+                        "class": "Bag"
+                    }
+                ],
+                "scene": {
+                    "name": "default",
+                    "position": [
+                        0.0,
+                        0.0,
+                        0.0
+                    ],
+                    "orientation": [
+                        1.0,
+                        0.0,
+                        0.0,
+                        0.0
+                    ],
+                    "floor_textures": [
+                        "floorplane"
+                    ]
+                },
+                "instructions": [
+                    "select vintage bag"
+                ],
+                "conditions": {
+                    "press_button": {
+                        "target_button": "button1"
+                    }
+                },
+                "target_entity": [
+                    "bag1"
+                ],
+                "target_container": null
+            }
+        },
+        {
+            "task": {
+                "components": [
+                    {
+                        "name": "table",
+                        "xml_path": "obj/meshes/table/table.xml",
+                        "position": [
+                            -5.430883601345126e-18,
+                            1.0557247676224753e-17,
+                            -7.531283869510967e-07
+                        ],
+                        "orientation": [
+                            1.0,
+                            1.240349850120545e-17,
+                            5.226179245524338e-18,
+                            -1.0624175394048277e-20
+                        ],
+                        "class": "Table",
+                        "materials": [
+                            "wood"
+                        ]
+                    },
+                    {
+                        "name": "button1",
+                        "xml_path": null,
+                        "position": [
+                            100,
+                            -0.1,
+                            0.8
+                        ],
+                        "orientation": [
+                            0.9999337765479993,
+                            0.0,
+                            0.0,
+                            -0.011508367323637211
+                        ],
+                        "class": "Button"
+                    },
+                    {
+                        "name": "bag1",
+                        "xml_path": "obj/meshes/bags/bag1/collision/leather_bag.xml",
+                        "position": [
+                            0.21444256595254158,
+                            -0.2798486548167214,
+                            0.83
+                        ],
+                        "orientation": [
+                            6.079018119378296e-17,
+                            0.9927789993997853,
+                            0.11995773568537063,
+                            7.345292852002669e-18
+                        ],
+                        "class": "Bag"
+                    }
+                ],
+                "scene": {
+                    "name": "default",
+                    "position": [
+                        0.0,
+                        0.0,
+                        0.0
+                    ],
+                    "orientation": [
+                        1.0,
+                        0.0,
+                        0.0,
+                        0.0
+                    ],
+                    "floor_textures": [
+                        "floorplane"
+                    ]
+                },
+                "instructions": [
+                    "select vintage bag"
+                ],
+                "conditions": {
+                    "press_button": {
+                        "target_button": "button1"
+                    }
+                },
+                "target_entity": [
+                    "bag1"
+                ],
+                "target_container": null
+            }
+        }
+    ],
+    "select_shoe": [
+        {
+            "task": {
+                "components": [
+                    {
+                        "name": "table",
+                        "xml_path": "obj/meshes/table/table.xml",
+                        "position": [
+                            -5.430883601345126e-18,
+                            1.0557247676224753e-17,
+                            -7.531283869510967e-07
+                        ],
+                        "orientation": [
+                            1.0,
+                            1.240349850120545e-17,
+                            5.226179245524338e-18,
+                            -1.0624175394048277e-20
+                        ],
+                        "class": "Table",
+                        "materials": [
+                            "wood"
+                        ]
+                    },
+                    {
+                        "name": "button1",
+                        "xml_path": null,
+                        "position": [
+                            100,
+                            -0.1,
+                            0.8
+                        ],
+                        "orientation": [
+                            0.9999337765479993,
+                            0.0,
+                            0.0,
+                            -0.011508367323637211
+                        ],
+                        "class": "Button"
+                    },
+                    {
+                        "name": "shoe1",
+                        "xml_path": "obj/meshes/shoes/shoe1/collision/shoe.xml",
+                        "position": [
+                            -0.1946066276384646,
+                            0.2179073534099319,
+                            0.89
+                        ],
+                        "orientation": [
+                            0.7069401641698149,
+                            0.706940164169815,
+                            0.01534940661899395,
+                            0.015349406618993948
+                        ],
+                        "class": "Clothing"
+                    }
+                ],
+                "scene": {
+                    "name": "default",
+                    "position": [
+                        0.0,
+                        0.0,
+                        0.0
+                    ],
+                    "orientation": [
+                        1.0,
+                        0.0,
+                        0.0,
+                        0.0
+                    ],
+                    "floor_textures": [
+                        "floorplane"
+                    ]
+                },
+                "instructions": [
+                    "select the shoe with the letter 'N' on it"
+                ],
+                "conditions": {
+                    "press_button": {
+                        "target_button": "button1"
+                    }
+                },
+                "target_entity": [
+                    "shoe1"
+                ],
+                "target_container": null
+            }
+        },
+        {
+            "task": {
+                "components": [
+                    {
+                        "name": "table",
+                        "xml_path": "obj/meshes/table/table.xml",
+                        "position": [
+                            -5.430883601345126e-18,
+                            1.0557247676224753e-17,
+                            -7.531283869510967e-07
+                        ],
+                        "orientation": [
+                            1.0,
+                            1.240349850120545e-17,
+                            5.226179245524338e-18,
+                            -1.0624175394048277e-20
+                        ],
+                        "class": "Table",
+                        "materials": [
+                            "wood"
+                        ]
+                    },
+                    {
+                        "name": "button1",
+                        "xml_path": null,
+                        "position": [
+                            100,
+                            -0.1,
+                            0.8
+                        ],
+                        "orientation": [
+                            0.9999337765479993,
+                            0.0,
+                            0.0,
+                            -0.011508367323637211
+                        ],
+                        "class": "Button"
+                    },
+                    {
+                        "name": "shoe1",
+                        "xml_path": "obj/meshes/shoes/shoe1/collision/shoe.xml",
+                        "position": [
+                            -0.12017286567756913,
+                            -0.04638766728140492,
+                            0.89
+                        ],
+                        "orientation": [
+                            0.6856512543987746,
+                            0.6856512543987747,
+                            -0.17286514206567744,
+                            -0.1728651420656774
+                        ],
+                        "class": "Clothing"
+                    }
+                ],
+                "scene": {
+                    "name": "default",
+                    "position": [
+                        0.0,
+                        0.0,
+                        0.0
+                    ],
+                    "orientation": [
+                        1.0,
+                        0.0,
+                        0.0,
+                        0.0
+                    ],
+                    "floor_textures": [
+                        "floorplane"
+                    ]
+                },
+                "instructions": [
+                    "select the shoe with the letter 'N' on it"
+                ],
+                "conditions": {
+                    "press_button": {
+                        "target_button": "button1"
+                    }
+                },
+                "target_entity": [
+                    "shoe1"
+                ],
+                "target_container": null
+            }
+        },
+        {
+            "task": {
+                "components": [
+                    {
+                        "name": "table",
+                        "xml_path": "obj/meshes/table/table.xml",
+                        "position": [
+                            -5.430883601345126e-18,
+                            1.0557247676224753e-17,
+                            -7.531283869510967e-07
+                        ],
+                        "orientation": [
+                            1.0,
+                            1.240349850120545e-17,
+                            5.226179245524338e-18,
+                            -1.0624175394048277e-20
+                        ],
+                        "class": "Table",
+                        "materials": [
+                            "wood"
+                        ]
+                    },
+                    {
+                        "name": "button1",
+                        "xml_path": null,
+                        "position": [
+                            100,
+                            -0.1,
+                            0.8
+                        ],
+                        "orientation": [
+                            0.9999337765479993,
+                            0.0,
+                            0.0,
+                            -0.011508367323637211
+                        ],
+                        "class": "Button"
+                    },
+                    {
+                        "name": "shoe1",
+                        "xml_path": "obj/meshes/shoes/shoe1/collision/shoe.xml",
+                        "position": [
+                            -0.22543003410026163,
+                            0.1023746488161782,
+                            0.89
+                        ],
+                        "orientation": [
+                            0.7050078847481538,
+                            0.7050078847481539,
+                            0.0544415507028771,
+                            0.054441550702877095
+                        ],
+                        "class": "Clothing"
+                    }
+                ],
+                "scene": {
+                    "name": "default",
+                    "position": [
+                        0.0,
+                        0.0,
+                        0.0
+                    ],
+                    "orientation": [
+                        1.0,
+                        0.0,
+                        0.0,
+                        0.0
+                    ],
+                    "floor_textures": [
+                        "floorplane"
+                    ]
+                },
+                "instructions": [
+                    "select the shoe with the letter 'N' on it"
+                ],
+                "conditions": {
+                    "press_button": {
+                        "target_button": "button1"
+                    }
+                },
+                "target_entity": [
+                    "shoe1"
+                ],
+                "target_container": null
+            }
+        },
+        {
+            "task": {
+                "components": [
+                    {
+                        "name": "table",
+                        "xml_path": "obj/meshes/table/table.xml",
+                        "position": [
+                            -5.430883601345126e-18,
+                            1.0557247676224753e-17,
+                            -7.531283869510967e-07
+                        ],
+                        "orientation": [
+                            1.0,
+                            1.240349850120545e-17,
+                            5.226179245524338e-18,
+                            -1.0624175394048277e-20
+                        ],
+                        "class": "Table",
+                        "materials": [
+                            "wood"
+                        ]
+                    },
+                    {
+                        "name": "button1",
+                        "xml_path": null,
+                        "position": [
+                            100,
+                            -0.1,
+                            0.8
+                        ],
+                        "orientation": [
+                            0.9999337765479993,
+                            0.0,
+                            0.0,
+                            -0.011508367323637211
+                        ],
+                        "class": "Button"
+                    },
+                    {
+                        "name": "shoe1",
+                        "xml_path": "obj/meshes/shoes/shoe1/collision/shoe.xml",
+                        "position": [
+                            0.0692310668887523,
+                            -0.06979346744286993,
+                            0.89
+                        ],
+                        "orientation": [
+                            0.6832793315056076,
+                            0.6832793315056077,
+                            0.18201471132095323,
+                            0.1820147113209532
+                        ],
+                        "class": "Clothing"
+                    }
+                ],
+                "scene": {
+                    "name": "default",
+                    "position": [
+                        0.0,
+                        0.0,
+                        0.0
+                    ],
+                    "orientation": [
+                        1.0,
+                        0.0,
+                        0.0,
+                        0.0
+                    ],
+                    "floor_textures": [
+                        "floorplane"
+                    ]
+                },
+                "instructions": [
+                    "select the shoe with the letter 'N' on it"
+                ],
+                "conditions": {
+                    "press_button": {
+                        "target_button": "button1"
+                    }
+                },
+                "target_entity": [
+                    "shoe1"
+                ],
+                "target_container": null
+            }
+        },
+        {
+            "task": {
+                "components": [
+                    {
+                        "name": "table",
+                        "xml_path": "obj/meshes/table/table.xml",
+                        "position": [
+                            -5.430883601345126e-18,
+                            1.0557247676224753e-17,
+                            -7.531283869510967e-07
+                        ],
+                        "orientation": [
+                            1.0,
+                            1.240349850120545e-17,
+                            5.226179245524338e-18,
+                            -1.0624175394048277e-20
+                        ],
+                        "class": "Table",
+                        "materials": [
+                            "wood"
+                        ]
+                    },
+                    {
+                        "name": "button1",
+                        "xml_path": null,
+                        "position": [
+                            100,
+                            -0.1,
+                            0.8
+                        ],
+                        "orientation": [
+                            0.9999337765479993,
+                            0.0,
+                            0.0,
+                            -0.011508367323637211
+                        ],
+                        "class": "Button"
+                    },
+                    {
+                        "name": "shoe1",
+                        "xml_path": "obj/meshes/shoes/shoe1/collision/shoe.xml",
+                        "position": [
+                            0.2885012032657381,
+                            0.11132519068841684,
+                            0.89
+                        ],
+                        "orientation": [
+                            0.70491364519732,
+                            0.7049136451973201,
+                            0.05564847540253652,
+                            0.05564847540253651
+                        ],
+                        "class": "Clothing"
+                    }
+                ],
+                "scene": {
+                    "name": "default",
+                    "position": [
+                        0.0,
+                        0.0,
+                        0.0
+                    ],
+                    "orientation": [
+                        1.0,
+                        0.0,
+                        0.0,
+                        0.0
+                    ],
+                    "floor_textures": [
+                        "floorplane"
+                    ]
+                },
+                "instructions": [
+                    "select the shoe with the letter 'N' on it"
+                ],
+                "conditions": {
+                    "press_button": {
+                        "target_button": "button1"
+                    }
+                },
+                "target_entity": [
+                    "shoe1"
+                ],
+                "target_container": null
+            }
+        }
+    ],
+    "select_cat_figurine": [
+        {
+            "task": {
+                "components": [
+                    {
+                        "name": "table",
+                        "xml_path": "obj/meshes/table/table.xml",
+                        "position": [
+                            5.239573385319807e-13,
+                            -9.53032121049421e-13,
+                            -7.789010671912128e-07
+                        ],
+                        "orientation": [
+                            1.0,
+                            -5.460945194149495e-09,
+                            -3.0012241760259382e-09,
+                            -2.1050665764157866e-17
+                        ],
+                        "class": "Table",
+                        "materials": [
+                            "wood"
+                        ]
+                    },
+                    {
+                        "name": "cat1",
+                        "xml_path": "obj/meshes/cats/cat1/collision/maxwell.xml",
+                        "position": [
+                            0.11306803834256407,
+                            -0.06664714561253773,
+                            0.88
+                        ],
+                        "orientation": [
+                            0.39595011879542313,
+                            0.3959501187954231,
+                            -0.585852800134889,
+                            -0.5858528001348892
+                        ],
+                        "class": "Figurine"
+                    }
+                ],
+                "scene": {
+                    "name": "default",
+                    "position": [
+                        0.0,
+                        0.0,
+                        0.0
+                    ],
+                    "orientation": [
+                        1.0,
+                        0.0,
+                        0.0,
+                        0.0
+                    ],
+                    "floor_textures": [
+                        "floorplane"
+                    ]
+                },
+                "instructions": [
+                    "Please pick the cat with completely black fur"
+                ],
+                "conditions": {
+                    "is_grasped": {
+                        "entities": [
+                            "cat1"
+                        ],
+                        "robot": "franka"
+                    },
+                    "lift": {
+                        "entities": [
+                            "cat1"
+                        ],
+                        "target_height": 0.9
+                    }
+                },
+                "target_entity": [
+                    "cat1"
+                ],
+                "target_container": null
+            }
+        },
+        {
+            "task": {
+                "components": [
+                    {
+                        "name": "table",
+                        "xml_path": "obj/meshes/table/table.xml",
+                        "position": [
+                            5.239573385319807e-13,
+                            -9.53032121049421e-13,
+                            -7.789010671912128e-07
+                        ],
+                        "orientation": [
+                            1.0,
+                            -5.460945194149495e-09,
+                            -3.0012241760259382e-09,
+                            -2.1050665764157866e-17
+                        ],
+                        "class": "Table",
+                        "materials": [
+                            "wood"
+                        ]
+                    },
+                    {
+                        "name": "cat1",
+                        "xml_path": "obj/meshes/cats/cat1/collision/maxwell.xml",
+                        "position": [
+                            0.132893004116449,
+                            0.015212593485435522,
+                            0.88
+                        ],
+                        "orientation": [
+                            0.4479372055065658,
+                            0.44793720550656574,
+                            -0.5471309348985567,
+                            -0.5471309348985568
+                        ],
+                        "class": "Figurine"
+                    }
+                ],
+                "scene": {
+                    "name": "default",
+                    "position": [
+                        0.0,
+                        0.0,
+                        0.0
+                    ],
+                    "orientation": [
+                        1.0,
+                        0.0,
+                        0.0,
+                        0.0
+                    ],
+                    "floor_textures": [
+                        "floorplane"
+                    ]
+                },
+                "instructions": [
+                    "Please pick the cat with completely black fur"
+                ],
+                "conditions": {
+                    "is_grasped": {
+                        "entities": [
+                            "cat1"
+                        ],
+                        "robot": "franka"
+                    },
+                    "lift": {
+                        "entities": [
+                            "cat1"
+                        ],
+                        "target_height": 0.9
+                    }
+                },
+                "target_entity": [
+                    "cat1"
+                ],
+                "target_container": null
+            }
+        },
+        {
+            "task": {
+                "components": [
+                    {
+                        "name": "table",
+                        "xml_path": "obj/meshes/table/table.xml",
+                        "position": [
+                            5.239573385319807e-13,
+                            -9.53032121049421e-13,
+                            -7.789010671912128e-07
+                        ],
+                        "orientation": [
+                            1.0,
+                            -5.460945194149495e-09,
+                            -3.0012241760259382e-09,
+                            -2.1050665764157866e-17
+                        ],
+                        "class": "Table",
+                        "materials": [
+                            "wood"
+                        ]
+                    },
+                    {
+                        "name": "cat1",
+                        "xml_path": "obj/meshes/cats/cat1/collision/maxwell.xml",
+                        "position": [
+                            -0.008498784700926576,
+                            0.23369270060940012,
+                            0.88
+                        ],
+                        "orientation": [
+                            0.5997998541141395,
+                            0.5997998541141394,
+                            -0.37448649508981896,
+                            -0.374486495089819
+                        ],
+                        "class": "Figurine"
+                    }
+                ],
+                "scene": {
+                    "name": "default",
+                    "position": [
+                        0.0,
+                        0.0,
+                        0.0
+                    ],
+                    "orientation": [
+                        1.0,
+                        0.0,
+                        0.0,
+                        0.0
+                    ],
+                    "floor_textures": [
+                        "floorplane"
+                    ]
+                },
+                "instructions": [
+                    "Please pick the cat with completely black fur"
+                ],
+                "conditions": {
+                    "is_grasped": {
+                        "entities": [
+                            "cat1"
+                        ],
+                        "robot": "franka"
+                    },
+                    "lift": {
+                        "entities": [
+                            "cat1"
+                        ],
+                        "target_height": 0.9
+                    }
+                },
+                "target_entity": [
+                    "cat1"
+                ],
+                "target_container": null
+            }
+        },
+        {
+            "task": {
+                "components": [
+                    {
+                        "name": "table",
+                        "xml_path": "obj/meshes/table/table.xml",
+                        "position": [
+                            5.239573385319807e-13,
+                            -9.53032121049421e-13,
+                            -7.789010671912128e-07
+                        ],
+                        "orientation": [
+                            1.0,
+                            -5.460945194149495e-09,
+                            -3.0012241760259382e-09,
+                            -2.1050665764157866e-17
+                        ],
+                        "class": "Table",
+                        "materials": [
+                            "wood"
+                        ]
+                    },
+                    {
+                        "name": "cat1",
+                        "xml_path": "obj/meshes/cats/cat1/collision/maxwell.xml",
+                        "position": [
+                            -0.08532288197455787,
+                            0.04291789843785654,
+                            0.88
+                        ],
+                        "orientation": [
+                            0.45125990020404616,
+                            0.4512599002040461,
+                            -0.5443937017158027,
+                            -0.5443937017158028
+                        ],
+                        "class": "Figurine"
+                    }
+                ],
+                "scene": {
+                    "name": "default",
+                    "position": [
+                        0.0,
+                        0.0,
+                        0.0
+                    ],
+                    "orientation": [
+                        1.0,
+                        0.0,
+                        0.0,
+                        0.0
+                    ],
+                    "floor_textures": [
+                        "floorplane"
+                    ]
+                },
+                "instructions": [
+                    "Please pick the cat with completely black fur"
+                ],
+                "conditions": {
+                    "is_grasped": {
+                        "entities": [
+                            "cat1"
+                        ],
+                        "robot": "franka"
+                    },
+                    "lift": {
+                        "entities": [
+                            "cat1"
+                        ],
+                        "target_height": 0.9
+                    }
+                },
+                "target_entity": [
+                    "cat1"
+                ],
+                "target_container": null
+            }
+        },
+        {
+            "task": {
+                "components": [
+                    {
+                        "name": "table",
+                        "xml_path": "obj/meshes/table/table.xml",
+                        "position": [
+                            5.239573385319807e-13,
+                            -9.53032121049421e-13,
+                            -7.789010671912128e-07
+                        ],
+                        "orientation": [
+                            1.0,
+                            -5.460945194149495e-09,
+                            -3.0012241760259382e-09,
+                            -2.1050665764157866e-17
+                        ],
+                        "class": "Table",
+                        "materials": [
+                            "wood"
+                        ]
+                    },
+                    {
+                        "name": "cat1",
+                        "xml_path": "obj/meshes/cats/cat1/collision/maxwell.xml",
+                        "position": [
+                            0.056580018119818054,
+                            -0.09725326469572004,
+                            0.88
+                        ],
+                        "orientation": [
+                            0.47083627498738856,
+                            0.4708362749873885,
+                            -0.5275539803242889,
+                            -0.527553980324289
+                        ],
+                        "class": "Figurine"
+                    }
+                ],
+                "scene": {
+                    "name": "default",
+                    "position": [
+                        0.0,
+                        0.0,
+                        0.0
+                    ],
+                    "orientation": [
+                        1.0,
+                        0.0,
+                        0.0,
+                        0.0
+                    ],
+                    "floor_textures": [
+                        "floorplane"
+                    ]
+                },
+                "instructions": [
+                    "Please pick the cat with completely black fur"
+                ],
+                "conditions": {
+                    "is_grasped": {
+                        "entities": [
+                            "cat1"
+                        ],
+                        "robot": "franka"
+                    },
+                    "lift": {
+                        "entities": [
+                            "cat1"
+                        ],
+                        "target_height": 0.9
+                    }
+                },
+                "target_entity": [
+                    "cat1"
+                ],
+                "target_container": null
+            }
+        }
+    ],
+    "select_miniature_house": [
+        {
+            "task": {
+                "components": [
+                    {
+                        "name": "table",
+                        "xml_path": "obj/meshes/table/table.xml",
+                        "position": [
+                            5.239573385319807e-13,
+                            -9.53032121049421e-13,
+                            -7.789010671912128e-07
+                        ],
+                        "orientation": [
+                            1.0,
+                            -5.460945194149495e-09,
+                            -3.0012241760259382e-09,
+                            -2.1050665764157866e-17
+                        ],
+                        "class": "Table",
+                        "materials": [
+                            "wood"
+                        ]
+                    },
+                    {
+                        "name": "house1",
+                        "xml_path": "obj/meshes/houses/house1/collision/house.xml",
+                        "position": [
+                            0.2341646112028754,
+                            -0.16370544387997216,
+                            0.88
+                        ],
+                        "orientation": [
+                            0.5311882391685268,
+                            0.5311882391685266,
+                            -0.4667323157539448,
+                            -0.4667323157539449
+                        ],
+                        "class": "Miniature"
+                    }
+                ],
+                "scene": {
+                    "name": "default",
+                    "position": [
+                        0.0,
+                        0.0,
+                        0.0
+                    ],
+                    "orientation": [
+                        1.0,
+                        0.0,
+                        0.0,
+                        0.0
+                    ],
+                    "floor_textures": [
+                        "floorplane"
+                    ]
+                },
+                "instructions": [
+                    "Please pick the house in the middle"
+                ],
+                "conditions": {
+                    "is_grasped": {
+                        "entities": [
+                            "house1"
+                        ],
+                        "robot": "franka"
+                    },
+                    "lift": {
+                        "entities": [
+                            "house1"
+                        ],
+                        "target_height": 0.9
+                    }
+                },
+                "target_entity": [
+                    "house1"
+                ],
+                "target_container": null
+            }
+        },
+        {
+            "task": {
+                "components": [
+                    {
+                        "name": "table",
+                        "xml_path": "obj/meshes/table/table.xml",
+                        "position": [
+                            5.239573385319807e-13,
+                            -9.53032121049421e-13,
+                            -7.789010671912128e-07
+                        ],
+                        "orientation": [
+                            1.0,
+                            -5.460945194149495e-09,
+                            -3.0012241760259382e-09,
+                            -2.1050665764157866e-17
+                        ],
+                        "class": "Table",
+                        "materials": [
+                            "wood"
+                        ]
+                    },
+                    {
+                        "name": "house1",
+                        "xml_path": "obj/meshes/houses/house1/collision/house.xml",
+                        "position": [
+                            -0.2495907938505691,
+                            0.19958648859203865,
+                            0.88
+                        ],
+                        "orientation": [
+                            0.5692406824580106,
+                            0.5692406824580105,
+                            -0.41948187736151166,
+                            -0.4194818773615117
+                        ],
+                        "class": "Miniature"
+                    }
+                ],
+                "scene": {
+                    "name": "default",
+                    "position": [
+                        0.0,
+                        0.0,
+                        0.0
+                    ],
+                    "orientation": [
+                        1.0,
+                        0.0,
+                        0.0,
+                        0.0
+                    ],
+                    "floor_textures": [
+                        "floorplane"
+                    ]
+                },
+                "instructions": [
+                    "Please pick the house in the middle"
+                ],
+                "conditions": {
+                    "is_grasped": {
+                        "entities": [
+                            "house1"
+                        ],
+                        "robot": "franka"
+                    },
+                    "lift": {
+                        "entities": [
+                            "house1"
+                        ],
+                        "target_height": 0.9
+                    }
+                },
+                "target_entity": [
+                    "house1"
+                ],
+                "target_container": null
+            }
+        },
+        {
+            "task": {
+                "components": [
+                    {
+                        "name": "table",
+                        "xml_path": "obj/meshes/table/table.xml",
+                        "position": [
+                            5.239573385319807e-13,
+                            -9.53032121049421e-13,
+                            -7.789010671912128e-07
+                        ],
+                        "orientation": [
+                            1.0,
+                            -5.460945194149495e-09,
+                            -3.0012241760259382e-09,
+                            -2.1050665764157866e-17
+                        ],
+                        "class": "Table",
+                        "materials": [
+                            "wood"
+                        ]
+                    },
+                    {
+                        "name": "house1",
+                        "xml_path": "obj/meshes/houses/house1/collision/house.xml",
+                        "position": [
+                            -0.1563783342042287,
+                            0.22589053848642232,
+                            0.88
+                        ],
+                        "orientation": [
+                            0.37216332310698536,
+                            0.3721633231069853,
+                            -0.6012440943027761,
+                            -0.6012440943027763
+                        ],
+                        "class": "Miniature"
+                    }
+                ],
+                "scene": {
+                    "name": "default",
+                    "position": [
+                        0.0,
+                        0.0,
+                        0.0
+                    ],
+                    "orientation": [
+                        1.0,
+                        0.0,
+                        0.0,
+                        0.0
+                    ],
+                    "floor_textures": [
+                        "floorplane"
+                    ]
+                },
+                "instructions": [
+                    "Please pick the house in the middle"
+                ],
+                "conditions": {
+                    "is_grasped": {
+                        "entities": [
+                            "house1"
+                        ],
+                        "robot": "franka"
+                    },
+                    "lift": {
+                        "entities": [
+                            "house1"
+                        ],
+                        "target_height": 0.9
+                    }
+                },
+                "target_entity": [
+                    "house1"
+                ],
+                "target_container": null
+            }
+        },
+        {
+            "task": {
+                "components": [
+                    {
+                        "name": "table",
+                        "xml_path": "obj/meshes/table/table.xml",
+                        "position": [
+                            5.239573385319807e-13,
+                            -9.53032121049421e-13,
+                            -7.789010671912128e-07
+                        ],
+                        "orientation": [
+                            1.0,
+                            -5.460945194149495e-09,
+                            -3.0012241760259382e-09,
+                            -2.1050665764157866e-17
+                        ],
+                        "class": "Table",
+                        "materials": [
+                            "wood"
+                        ]
+                    },
+                    {
+                        "name": "house1",
+                        "xml_path": "obj/meshes/houses/house1/collision/house.xml",
+                        "position": [
+                            -0.09832976367260376,
+                            -0.20983231986309656,
+                            0.88
+                        ],
+                        "orientation": [
+                            0.4868313219014664,
+                            0.48683132190146633,
+                            -0.5128306387255649,
+                            -0.512830638725565
+                        ],
+                        "class": "Miniature"
+                    }
+                ],
+                "scene": {
+                    "name": "default",
+                    "position": [
+                        0.0,
+                        0.0,
+                        0.0
+                    ],
+                    "orientation": [
+                        1.0,
+                        0.0,
+                        0.0,
+                        0.0
+                    ],
+                    "floor_textures": [
+                        "floorplane"
+                    ]
+                },
+                "instructions": [
+                    "Please pick the house in the middle"
+                ],
+                "conditions": {
+                    "is_grasped": {
+                        "entities": [
+                            "house1"
+                        ],
+                        "robot": "franka"
+                    },
+                    "lift": {
+                        "entities": [
+                            "house1"
+                        ],
+                        "target_height": 0.9
+                    }
+                },
+                "target_entity": [
+                    "house1"
+                ],
+                "target_container": null
+            }
+        },
+        {
+            "task": {
+                "components": [
+                    {
+                        "name": "table",
+                        "xml_path": "obj/meshes/table/table.xml",
+                        "position": [
+                            5.239573385319807e-13,
+                            -9.53032121049421e-13,
+                            -7.789010671912128e-07
+                        ],
+                        "orientation": [
+                            1.0,
+                            -5.460945194149495e-09,
+                            -3.0012241760259382e-09,
+                            -2.1050665764157866e-17
+                        ],
+                        "class": "Table",
+                        "materials": [
+                            "wood"
+                        ]
+                    },
+                    {
+                        "name": "house1",
+                        "xml_path": "obj/meshes/houses/house1/collision/house.xml",
+                        "position": [
+                            0.17779456217237655,
+                            -0.16161467460375153,
+                            0.88
+                        ],
+                        "orientation": [
+                            0.3701001589959905,
+                            0.37010015899599047,
+                            -0.6025162838555839,
+                            -0.602516283855584
+                        ],
+                        "class": "Miniature"
+                    }
+                ],
+                "scene": {
+                    "name": "default",
+                    "position": [
+                        0.0,
+                        0.0,
+                        0.0
+                    ],
+                    "orientation": [
+                        1.0,
+                        0.0,
+                        0.0,
+                        0.0
+                    ],
+                    "floor_textures": [
+                        "floorplane"
+                    ]
+                },
+                "instructions": [
+                    "Please pick the house in the middle"
+                ],
+                "conditions": {
+                    "is_grasped": {
+                        "entities": [
+                            "house1"
+                        ],
+                        "robot": "franka"
+                    },
+                    "lift": {
+                        "entities": [
+                            "house1"
+                        ],
+                        "target_height": 0.9
+                    }
+                },
+                "target_entity": [
+                    "house1"
+                ],
+                "target_container": null
+            }
+        }
+    ],
+    "select_cup": [
+        {
+            "task": {
+                "components": [
+                    {
+                        "name": "table",
+                        "xml_path": "obj/meshes/table/table.xml",
+                        "position": [
+                            5.239573385319807e-13,
+                            -9.53032121049421e-13,
+                            -7.789010671912128e-07
+                        ],
+                        "orientation": [
+                            1.0,
+                            -5.460945194149495e-09,
+                            -3.0012241760259382e-09,
+                            -2.1050665764157866e-17
+                        ],
+                        "class": "Table",
+                        "materials": [
+                            "wood"
+                        ]
+                    },
+                    {
+                        "name": "cup1",
+                        "xml_path": "obj/meshes/cups/cup1/collision/cup.xml",
+                        "position": [
+                            -0.05726889610708308,
+                            -0.1808921732944468,
+                            0.9
+                        ],
+                        "orientation": [
+                            0.5948873108922678,
+                            0.5948873108922677,
+                            0.38224218414424954,
+                            0.3822421841442496
+                        ],
+                        "class": "TableWare"
+                    }
+                ],
+                "scene": {
+                    "name": "default",
+                    "position": [
+                        0.0,
+                        0.0,
+                        0.0
+                    ],
+                    "orientation": [
+                        1.0,
+                        0.0,
+                        0.0,
+                        0.0
+                    ],
+                    "floor_textures": [
+                        "floorplane"
+                    ]
+                },
+                "instructions": [
+                    "Please pick any cup"
+                ],
+                "conditions": {
+                    "is_grasped": {
+                        "entities": [
+                            "cup1"
+                        ],
+                        "robot": "franka"
+                    },
+                    "lift": {
+                        "entities": [
+                            "cup1"
+                        ],
+                        "target_height": 0.9
+                    }
+                },
+                "target_entity": [
+                    "cup1"
+                ],
+                "target_container": null
+            }
+        },
+        {
+            "task": {
+                "components": [
+                    {
+                        "name": "table",
+                        "xml_path": "obj/meshes/table/table.xml",
+                        "position": [
+                            5.239573385319807e-13,
+                            -9.53032121049421e-13,
+                            -7.789010671912128e-07
+                        ],
+                        "orientation": [
+                            1.0,
+                            -5.460945194149495e-09,
+                            -3.0012241760259382e-09,
+                            -2.1050665764157866e-17
+                        ],
+                        "class": "Table",
+                        "materials": [
+                            "wood"
+                        ]
+                    },
+                    {
+                        "name": "cup1",
+                        "xml_path": "obj/meshes/cups/cup1/collision/cup.xml",
+                        "position": [
+                            0.048199431592110376,
+                            -0.12078232030864644,
+                            0.9
+                        ],
+                        "orientation": [
+                            0.45300652096249105,
+                            0.453006520962491,
+                            0.5429411496336046,
+                            0.5429411496336047
+                        ],
+                        "class": "TableWare"
+                    }
+                ],
+                "scene": {
+                    "name": "default",
+                    "position": [
+                        0.0,
+                        0.0,
+                        0.0
+                    ],
+                    "orientation": [
+                        1.0,
+                        0.0,
+                        0.0,
+                        0.0
+                    ],
+                    "floor_textures": [
+                        "floorplane"
+                    ]
+                },
+                "instructions": [
+                    "Please pick any cup"
+                ],
+                "conditions": {
+                    "is_grasped": {
+                        "entities": [
+                            "cup1"
+                        ],
+                        "robot": "franka"
+                    },
+                    "lift": {
+                        "entities": [
+                            "cup1"
+                        ],
+                        "target_height": 0.9
+                    }
+                },
+                "target_entity": [
+                    "cup1"
+                ],
+                "target_container": null
+            }
+        },
+        {
+            "task": {
+                "components": [
+                    {
+                        "name": "table",
+                        "xml_path": "obj/meshes/table/table.xml",
+                        "position": [
+                            5.239573385319807e-13,
+                            -9.53032121049421e-13,
+                            -7.789010671912128e-07
+                        ],
+                        "orientation": [
+                            1.0,
+                            -5.460945194149495e-09,
+                            -3.0012241760259382e-09,
+                            -2.1050665764157866e-17
+                        ],
+                        "class": "Table",
+                        "materials": [
+                            "wood"
+                        ]
+                    },
+                    {
+                        "name": "cup1",
+                        "xml_path": "obj/meshes/cups/cup1/collision/cup.xml",
+                        "position": [
+                            -0.180290733619072,
+                            0.2652678663038987,
+                            0.9
+                        ],
+                        "orientation": [
+                            0.5340381573524902,
+                            0.53403815735249,
+                            0.46346871144831014,
+                            0.4634687114483102
+                        ],
+                        "class": "TableWare"
+                    }
+                ],
+                "scene": {
+                    "name": "default",
+                    "position": [
+                        0.0,
+                        0.0,
+                        0.0
+                    ],
+                    "orientation": [
+                        1.0,
+                        0.0,
+                        0.0,
+                        0.0
+                    ],
+                    "floor_textures": [
+                        "floorplane"
+                    ]
+                },
+                "instructions": [
+                    "Please pick any cup"
+                ],
+                "conditions": {
+                    "is_grasped": {
+                        "entities": [
+                            "cup1"
+                        ],
+                        "robot": "franka"
+                    },
+                    "lift": {
+                        "entities": [
+                            "cup1"
+                        ],
+                        "target_height": 0.9
+                    }
+                },
+                "target_entity": [
+                    "cup1"
+                ],
+                "target_container": null
+            }
+        },
+        {
+            "task": {
+                "components": [
+                    {
+                        "name": "table",
+                        "xml_path": "obj/meshes/table/table.xml",
+                        "position": [
+                            5.239573385319807e-13,
+                            -9.53032121049421e-13,
+                            -7.789010671912128e-07
+                        ],
+                        "orientation": [
+                            1.0,
+                            -5.460945194149495e-09,
+                            -3.0012241760259382e-09,
+                            -2.1050665764157866e-17
+                        ],
+                        "class": "Table",
+                        "materials": [
+                            "wood"
+                        ]
+                    },
+                    {
+                        "name": "cup1",
+                        "xml_path": "obj/meshes/cups/cup1/collision/cup.xml",
+                        "position": [
+                            -0.23670283225786226,
+                            0.07746489092382552,
+                            0.9
+                        ],
+                        "orientation": [
+                            0.37664756379464565,
+                            0.3766475637946456,
+                            0.598445162640286,
+                            0.5984451626402861
+                        ],
+                        "class": "TableWare"
+                    }
+                ],
+                "scene": {
+                    "name": "default",
+                    "position": [
+                        0.0,
+                        0.0,
+                        0.0
+                    ],
+                    "orientation": [
+                        1.0,
+                        0.0,
+                        0.0,
+                        0.0
+                    ],
+                    "floor_textures": [
+                        "floorplane"
+                    ]
+                },
+                "instructions": [
+                    "Please pick any cup"
+                ],
+                "conditions": {
+                    "is_grasped": {
+                        "entities": [
+                            "cup1"
+                        ],
+                        "robot": "franka"
+                    },
+                    "lift": {
+                        "entities": [
+                            "cup1"
+                        ],
+                        "target_height": 0.9
+                    }
+                },
+                "target_entity": [
+                    "cup1"
+                ],
+                "target_container": null
+            }
+        },
+        {
+            "task": {
+                "components": [
+                    {
+                        "name": "table",
+                        "xml_path": "obj/meshes/table/table.xml",
+                        "position": [
+                            5.239573385319807e-13,
+                            -9.53032121049421e-13,
+                            -7.789010671912128e-07
+                        ],
+                        "orientation": [
+                            1.0,
+                            -5.460945194149495e-09,
+                            -3.0012241760259382e-09,
+                            -2.1050665764157866e-17
+                        ],
+                        "class": "Table",
+                        "materials": [
+                            "wood"
+                        ]
+                    },
+                    {
+                        "name": "cup1",
+                        "xml_path": "obj/meshes/cups/cup1/collision/cup.xml",
+                        "position": [
+                            -0.035773707170529634,
+                            0.2727542962144423,
+                            0.9
+                        ],
+                        "orientation": [
+                            0.5000272751688022,
+                            0.5000272751688021,
+                            0.499972723343247,
+                            0.4999727233432471
+                        ],
+                        "class": "TableWare"
+                    }
+                ],
+                "scene": {
+                    "name": "default",
+                    "position": [
+                        0.0,
+                        0.0,
+                        0.0
+                    ],
+                    "orientation": [
+                        1.0,
+                        0.0,
+                        0.0,
+                        0.0
+                    ],
+                    "floor_textures": [
+                        "floorplane"
+                    ]
+                },
+                "instructions": [
+                    "Please pick any cup"
+                ],
+                "conditions": {
+                    "is_grasped": {
+                        "entities": [
+                            "cup1"
+                        ],
+                        "robot": "franka"
+                    },
+                    "lift": {
+                        "entities": [
+                            "cup1"
+                        ],
+                        "target_height": 0.9
+                    }
+                },
+                "target_entity": [
+                    "cup1"
+                ],
+                "target_container": null
+            }
+        }
+    ]
+}

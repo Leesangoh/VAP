@@ -1,0 +1,3 @@
+[submodule "src/simulation/SIMPLER/ManiSkill2_real2sim"]
+	path = src/simulation/SIMPLER/ManiSkill2_real2sim
+	url = https://github.com/Leesangoh/ManiSkill2_real2sim.git

@@ -1,0 +1,1 @@
+CUDA_VISIBLE_DEVICES=0 python ${VAP_HOME}/src/personalized_segmenter_server.py --register-config ${VAP_HOME}/datasets/train/real/personal_object_registration.json

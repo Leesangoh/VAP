@@ -1,0 +1,12 @@
+results*/
+checkpoints*/
+*.log
+runs*/
+CLAUDE.md
+*.pid
+results*
+__pycache__/
+*.npz
+*.pt
+*.pyc
+datasets/
