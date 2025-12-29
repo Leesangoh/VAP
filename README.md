@@ -215,7 +215,7 @@ wget -c -O fractal_beta_step29576_2024-12-29_13-10_42.pt \
 
 **C. VLABench Checkpoint**
 Download `model.safetensors` from the link below and place it in `$HF_HOME/pi05-vlabench`.
-* Link: [https://huggingface.co/leesangoh/pi05-vlabench](https://huggingface.co/leesangoh/pi05-vlabench)
+* Link: [Huggingface](https://huggingface.co/leesangoh/pi05-vlabench) or [Google Drive](https://drive.google.com/file/d/1YsbdcRRrITMBUTAWjLYKyiTFZ4QfL754/view?usp=sharing)
 </details>
 
 ---
