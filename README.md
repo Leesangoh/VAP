@@ -43,73 +43,82 @@
 
 ---
 
-## 📖 Abstract
+## 💡 What is VAP?
 
-While Vision-Language-Action (VLA) models generalize well to generic instructions, they struggle with personalized commands such as "bring my cup," where the robot must act on one specific instance among visually similar objects. We study this setting of manipulating personal objects, in which a VLA must identify and control a user-specific object unseen during training using only a few reference images.
+Existing VLA models are great at understanding generic commands ("pick up the cup"), but they fail when asked to "pick up **my** cup" among other similar cups.
 
-To address this challenge, we propose **Visual Attentive Prompting (VAP)**, a simple-yet-effective training-free perceptual adapter that equips frozen VLAs with top-down selective attention. VAP treats the reference images as a non-parametric visual memory, grounds the personal object in the scene through open-vocabulary detection and embedding-based matching, and then injects this grounding as a visual prompt by highlighting the object and rewriting the instruction.
-
-We construct two simulation benchmarks, Personalized-SIMPLER and Personalized-VLABench, and a real-world tabletop benchmark to evaluate personalized manipulation across multiple robots and tasks. Experiments show that VAP consistently outperforms generic policies and token-learning baselines in both success rate and correct-object manipulation, helping to bridge the gap between semantic understanding and instance-level control.
+**Visual Attentive Prompting (VAP)** solves this by acting as a pair of "personalized glasses" for the robot.
+1.  **See & Remember:** It takes a few reference photos of your object.
+2.  **Highlight:** It visually detects and highlights the target object in the robot's view.
+3.  **Act:** It guides the frozen VLA model to manipulate the correct object without any expensive training or fine-tuning.
 
 <div align="center">
   <img src="./static/images/pipeline.png" alt="VAP Pipeline" width="100%"/>
-  <p><i>Overview of Visual Attentive Prompting (VAP)</i></p>
 </div>
+
+---
+
+## 🚀 Run
+
+Once the environments are set up, you can run the benchmarks immediately.
+
+### 1. Personalized-SIMPLER
+Evaluate VAP on SimplerEnv with Bridge/Fractal baselines.
+```bash
+conda activate simpler
+bash ./scripts/run_personalized_simpler_vap.sh
+```
+
+### 2. Personalized-VLABench
+Evaluate VAP on VLABench tasks.
+```bash
+conda activate vlabench
+bash ./scripts/run_personalized_vlabench_vap.sh
+```
+
+### 3. Real-world Scenarios
+Deploy VAP as a server for real-world robot experiments.
+```bash
+conda activate vap_server
+bash ./scripts/run_realworld_vap_server.sh
+```
 
 ---
 
 ## 🛠️ Installation
 
-### 1. Clone the Repository
+### 1. Clone & Assets
+First, clone the repository and download the necessary data assets.
 
 ```bash
 git clone https://github.com/Leesangoh/VAP.git
 cd VAP
-```
-
-### 2. Download Submodules & Assets
-
-**Step A: Download Maniskill2 Submodule**
-(Code and assets are adapted to Personalized-SIMPLER)
-```bash
 git submodule update --init --recursive
+
+# Set Environment Variables
+export VAP_HOME=$(pwd)
+export HF_HOME=$HOME/.cache/huggingface  # Modify if needed
 ```
 
-**Step B: Download Personalized-VLABench Assets**
-Please download the following assets and place them in the specified directories.
+**📥 Download Assets**
+Please download the files below and place them in the correct directories:
 
-1.  **User-provided Object Photos**: [Download Link](https://drive.google.com/file/d/12bAKnmlTmVXuT0SEmDUhgLkMJVmu7Tjb/view?usp=drive_link)
-    * Unzip into `${VAP_HOME}/datasets`
-2.  **Personalized-VLABench Assets**: [Download Link](https://drive.google.com/file/d/1JLoNanInxlTHmc-blqV4imTBBbylyJeV/view?usp=drive_link)
-    * Unzip into `${VAP_HOME}/src/simulation/VLABench/VLABench/assets` (Overwrite existing files)
+* **User-provided Object Photos** (Unzip into `${VAP_HOME}/datasets`)
+    * [https://drive.google.com/file/d/12bAKnmlTmVXuT0SEmDUhgLkMJVmu7Tjb/view?usp=drive_link](https://drive.google.com/file/d/12bAKnmlTmVXuT0SEmDUhgLkMJVmu7Tjb/view?usp=drive_link)
+* **Personalized-VLABench Assets** (Unzip into `${VAP_HOME}/src/simulation/VLABench/VLABench/assets`)
+    * [https://drive.google.com/file/d/1JLoNanInxlTHmc-blqV4imTBBbylyJeV/view?usp=drive_link](https://drive.google.com/file/d/1JLoNanInxlTHmc-blqV4imTBBbylyJeV/view?usp=drive_link)
 
-> *Note: You may use `gdown` or manually download/unzip them.*
+### 2. Environment Setup
+We use 4 separate conda environments to manage dependencies for different baselines. Click the tabs below to expand the installation commands.
 
-### 3. Environment Setup
+<details>
+<summary><b>🐍 A. Setup `openpi_torch` Env (For pi0 server)</b></summary>
 
-To conduct training and experiments, **4 environments** are needed in total.
-
-First, set your environment variables:
-```bash
-export VAP_HOME=path_to_VAP_directory        # e.g., /home/user/VAP
-export HF_HOME=path_to_huggingface_home      # e.g., /home/user/.cache/huggingface
-```
-
-Create the conda environments:
 ```bash
 conda create -n openpi_torch python=3.11 -y
-conda create -n simpler python=3.10 -y
-conda create -n vlabench python=3.10 -y
-conda create -n vap_server python=3.10 -y
-```
-
-#### 🐍 A. Setting `openpi_torch` Environment
-*Used for running pi0 server (including real-world vap server)*
-
-```bash
 conda activate openpi_torch
-cd $VAP_HOME
-cd src/simulation/models/openpi_torch
+
+cd $VAP_HOME/src/simulation/models/openpi_torch
 pip install -r requirements.txt
 cd packages/openpi-client
 pip install -e .
@@ -121,139 +130,93 @@ cd $VAP_HOME/src/simulation/models/openpi_torch
 cp -r ./src/openpi/models_pytorch/transformers_replace/* $(python -c "import transformers; print(transformers.__path__[0])")
 conda deactivate
 ```
+</details>
 
-#### 🤖 B. Setting `simpler` Environment
-*Used for performing Personalized-SIMPLER simulation*
+<details>
+<summary><b>🤖 B. Setup `simpler` Env (For SIMPLER Simulation)</b></summary>
 
 ```bash
+conda create -n simpler python=3.10 -y
 conda activate simpler
-cd $VAP_HOME
-cd src/simulation/SIMPLER/ManiSkill2_real2sim
+
+cd $VAP_HOME/src/simulation/SIMPLER/ManiSkill2_real2sim
 pip install -e .
 cd ../
 pip install -e .
 
-# Core dependencies
-pip install torch
-pip install tensorflow==2.15.0
-pip install pandas
-pip install matplotlib
-pip install omegaconf
-pip install mediapy
-pip install websockets
-pip install flax==0.5
-pip install jax==0.4.1
-pip uninstall jaxlib # Remove to avoid version conflict with Octo
-pip install msgpack
-pip install hydra-core
-pip install einops
-pip install transformers==4.56.0
-pip install torchvision
-pip install bitsandbytes
+# Dependencies
+pip install torch tensorflow==2.15.0 pandas matplotlib omegaconf mediapy websockets
+pip install flax==0.5 jax==0.4.1 msgpack hydra-core einops transformers==4.56.0 torchvision bitsandbytes
 
-# Install lerobot, specific transformers versions if needed
-# install transformers==4.52.0 for compatibility of HaomingSong's gemma configuration
-# install transformers==4.53.2 for using paligemma
-
+# Fix JAX version
+pip uninstall jaxlib -y
 pip install "jaxlib==0.4.1" -i https://us-python.pkg.dev/ml-oss-artifacts-published/jax/simple/
-pip install numpy==1.24.4 # for version control
+pip install numpy==1.24.4
 
-# Note: You can ignore pip dependency errors
 conda deactivate
 ```
-*For vulkan error shooting, refer to: [ManiSkill2 Installation Guide](https://maniskill.readthedocs.io/en/latest/user_guide/getting_started/installation.html)*
+</details>
 
-#### 🧪 C. Setting `vlabench` Environment
-*Used for performing Personalized-VLABench simulation*
+<details>
+<summary><b>🧪 C. Setup `vlabench` Env (For VLABench Simulation)</b></summary>
 
 ```bash
+conda create -n vlabench python=3.10 -y
 conda activate vlabench
-cd $VAP_HOME
-cd src/simulation/VLABench
+
+cd $VAP_HOME/src/simulation/VLABench
 pip install -r requirements.txt
 pip install -e .
-pip install websockets
-pip install msgpack
-pip install torchvision
+pip install websockets msgpack torchvision
 conda deactivate
 ```
+</details>
 
-#### 🖥️ D. Setting `vap_server` Environment
-*Used for running VAP server for real-world experiments*
+<details>
+<summary><b>🖥️ D. Setup `vap_server` Env (For Real-world Server)</b></summary>
 
 ```bash
+conda create -n vap_server python=3.10 -y
 conda activate vap_server
-cd $VAP_HOME
-pip install torch torchvision
-pip install numpy msgpack websockets pillow requests
+
+pip install torch torchvision numpy msgpack websockets pillow requests
 pip install --upgrade transformers accelerate
-pip install https://github.com/Dao-AILab/flash-attention/releases/download/v2.8.2/flash_attn-2.8.2+cu12torch2.7cxx11abiTRUE-cp310-cp310-
-linux_x86_64.whl
+pip install https://github.com/Dao-AILab/flash-attention/releases/download/v2.8.2/flash_attn-2.8.2+cu12torch2.7cxx11abiTRUE-cp310-cp310-linux_x86_64.whl
 conda deactivate
 ```
+</details>
 
-### 4. Download Checkpoints
+### 3. Checkpoints
+Download the required model weights.
 
-Download pi checkpoints for simulations.
+<details>
+<summary><b>📥 Click to expand Checkpoint Download instructions</b></summary>
 
-**A. Paligemma Checkpoint**
+**A. Paligemma**
 ```bash
+mkdir -p $HF_HOME
 cd $HF_HOME
 git clone https://huggingface.co/google/paligemma-3b-pt-224
 ```
 
-**B. Bridge/Fractal Checkpoints (for Personalized-SIMPLER)**
+**B. Bridge/Fractal Checkpoints**
 ```bash
-cd $HF_HOME
-mkdir open-pi-zero
-cd open-pi-zero
+mkdir -p $HF_HOME/open-pi-zero
+cd $HF_HOME/open-pi-zero
 
-# Bridge Checkpoint
+# Bridge
 wget -c -O bridge_beta_step19296_2024-12-26_22-30_42.pt \
 "https://huggingface.co/allenzren/open-pi-zero/resolve/main/bridge_beta_step19296_2024-12-26_22-30_42.pt?download=true"
 
-# Fractal Checkpoint
+# Fractal
 wget -c -O fractal_beta_step29576_2024-12-29_13-10_42.pt \
 "https://huggingface.co/allenzren/open-pi-zero/resolve/main/fractal_beta_step29576_2024-12-29_13-10_42.pt?download=true"
 ```
 
-**C. VLABench Checkpoints (for Personalized-VLABench)**
-Download `model.safetensors` and place it in `$HF_HOME/pi05-vlabench`.
-
-* **Option 1:** [Google Drive Download](https://drive.google.com/file/d/1YsbdcRRrITMBUTAWjLYKyiTFZ4QfL754/view?usp=drive_link)
-* **Option 2:** [HuggingFace Repo](https://huggingface.co/leesangoh/pi05-vlabench)
-
-```bash
-cd $HF_HOME
-mkdir pi05-vlabench
-# Place the downloaded model.safetensors here
-```
-
----
-
-## 🚀 Run
-
-### 1. Personalized-SIMPLER
-```bash
-cd $VAP_HOME
-conda activate simpler
-bash ./scripts/run_personalized_simpler_vap.sh
-```
-
-### 2. Personalized-VLABench
-```bash
-cd $VAP_HOME
-bash ./scripts/run_personalized_vlabench_vap.sh
-```
-
-### 3. Real-world Scenarios
-```bash
-cd $VAP_HOME
-# Update datasets/train/real/personal_object_registration.json by replacing ${VAP_HOME} with your actual absolute path. 
-# Furthermore, you can configure this file and directory with your own custom object images.
-bash ./scripts/run_realworld_vap_server.sh
-```
-> **Note:** You can use `vap_server`'s API to adapt VAP to your own real-world models. In our experiment, we used [HuggingFace LeRobot](https://github.com/huggingface/lerobot).
+**C. VLABench Checkpoint**
+Download `model.safetensors` from the link below and place it in `$HF_HOME/pi05-vlabench`.
+* Link: [https://huggingface.co/leesangoh/pi05-vlabench](https://huggingface.co/leesangoh/pi05-vlabench)
+</details>
 
 ---
 
