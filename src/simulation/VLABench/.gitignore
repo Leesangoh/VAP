@@ -164,6 +164,7 @@ checkpoints
 
 # ignore all files in the folder
 *.jpg
+VLABench/assets_tmp
 VLABench/assets/obj
 VLABench/assets/scenes
 VLABench/assets/robots

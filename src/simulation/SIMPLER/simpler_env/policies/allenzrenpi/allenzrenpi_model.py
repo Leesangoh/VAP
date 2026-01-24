@@ -53,6 +53,14 @@ class AllenzrenPiInference:
         use_torch_compile: bool = True,
         use_vap: bool = False,
         reference_image_path: Optional[str] = None,
+        vap_mode: str = "full",
+        vap_rewrite_template: str = "color",
+        vap_agg: str = "vote",
+        vap_k: int = 0,
+        vap_ref_sampling: str = "random",
+        vap_seed: int = 0,
+        vap_prompt_type: str = "mask",
+        vap_alpha: float = 0.5,
         env_name: Optional[str] = None,
     ) -> None:
         assert env_name is not None, "env_name must be provided."
@@ -124,11 +132,31 @@ class AllenzrenPiInference:
         dtype = torch.bfloat16 if cfg.get("use_bf16", False) else torch.float32
         self.dtype = dtype
 
+        self.vap_mode = vap_mode
+        self.vap_rewrite_template = vap_rewrite_template
+        self.vap_agg = vap_agg
+        self.vap_k = vap_k
+        self.vap_ref_sampling = vap_ref_sampling
+        self.vap_seed = vap_seed
+        self.vap_prompt_type = vap_prompt_type
+        self.vap_alpha = vap_alpha
+
+        self.vap_enabled = bool(use_vap) and vap_mode != "off"
+        self.vap_prompt_enabled = self.vap_enabled and vap_mode in ("full", "mask_only")
+        self.vap_rewrite_enabled = self.vap_enabled and vap_mode in ("full", "rewrite_only")
+
+        self.vap_object_name = self._infer_object_name(reference_image_path)
+
         # Initialize VAP segmenter if enabled
-        if use_vap and reference_image_path:
+        if self.vap_prompt_enabled and reference_image_path:
+            ref_paths = self._resolve_reference_paths(reference_image_path)
+            if vap_k > 0:
+                ref_paths = self._subsample_reference_paths(
+                    ref_paths, vap_k, vap_ref_sampling, vap_seed
+                )
             # Extract object name from reference_image_path
             # Example: /path/to/owl_ornament1/positive_examples_cropped → owl_ornament1
-            object_name = os.path.basename(os.path.dirname(reference_image_path))
+            object_name = self.vap_object_name
 
             self.segmenter = get_personalized_segmenter(
                 device=self.device,
@@ -152,6 +180,7 @@ class AllenzrenPiInference:
                 name=object_name,
                 dino_model_id="facebook/dinov2-base",
                 dino_pool="cls",
+                ref_paths=ref_paths,
             )
 
             self.segmenter.enable_sam2_tracking(model_id="facebook/sam2.1-hiera-tiny", obj_id=1)
@@ -199,6 +228,60 @@ class AllenzrenPiInference:
         self.task = None
         self.task_description = None
         self.action_plan = deque()
+
+    def _infer_object_name(self, reference_image_path: Optional[str]) -> str:
+        if not reference_image_path:
+            return "object"
+        if os.path.isdir(reference_image_path):
+            return os.path.basename(os.path.dirname(reference_image_path)) or "object"
+        parent = os.path.basename(os.path.dirname(reference_image_path)) or "object"
+        if parent in {"positive_examples_cropped", "positive_examples", "references"}:
+            grandparent = os.path.basename(os.path.dirname(os.path.dirname(reference_image_path)))
+            return grandparent or parent
+        return parent
+
+    def _resolve_reference_paths(self, reference_image_path: str) -> List[str]:
+        if os.path.isfile(reference_image_path):
+            return [reference_image_path]
+        exts = (".jpg", ".jpeg", ".png", ".bmp", ".webp", ".tiff")
+        ref_paths = []
+        for name in sorted(os.listdir(reference_image_path)):
+            if name.lower().endswith(exts):
+                ref_paths.append(os.path.join(reference_image_path, name))
+        return ref_paths
+
+    def _subsample_reference_paths(
+        self,
+        ref_paths: List[str],
+        vap_k: int,
+        vap_ref_sampling: str,
+        vap_seed: int,
+    ) -> List[str]:
+        if vap_k <= 0 or len(ref_paths) <= vap_k:
+            return ref_paths
+        if vap_ref_sampling == "first":
+            return ref_paths[:vap_k]
+        rng = np.random.default_rng(vap_seed)
+        idx = rng.choice(len(ref_paths), size=vap_k, replace=False)
+        idx = sorted(int(i) for i in idx)
+        # "diverse" currently falls back to random selection for reproducibility.
+        return [ref_paths[i] for i in idx]
+
+    def _vap_prompt_mode(self) -> str:
+        if self.vap_prompt_type == "bbox":
+            return "bbox"
+        return "overlay"
+
+    def _vap_personalization_token(self) -> str:
+        obj = self.vap_object_name or "object"
+        obj = obj.strip().replace("_", " ").replace("\n", " ")
+        if obj and obj[-1].isdigit():
+            obj = obj[:-1].strip()
+        if self.vap_rewrite_template == "highlighted":
+            return f"the highlighted {obj}"
+        if self.vap_rewrite_template == "highlighted_in_color":
+            return f"the {obj} highlighted in red"
+        return f"the red {obj}"
 
     def reset(self, task_description: str) -> None:
         self.image_history.clear()
@@ -254,7 +337,7 @@ class AllenzrenPiInference:
         if not self.action_plan:
             planned_now = True
 
-            if self.segmenter is not None:
+            if self.segmenter is not None and self.vap_prompt_enabled:
                 if getattr(self.segmenter, "_rt_enabled", False):
                     if not getattr(self.segmenter, "_rt_inited", False):
                         start_time = time.time()
@@ -262,21 +345,34 @@ class AllenzrenPiInference:
                             query="object",
                             image=org_image,
                             key=PO_DICT[self.env_name],
-                            mode="overlay",
+                            mode=self._vap_prompt_mode(),
+                            agg_mode=self.vap_agg,
+                            alpha=self.vap_alpha,
                         )
                         print(f"Segmentation tracking init time: {time.time() - start_time:.3f}s")
                     else:
-                        seg_out = self.segmenter.realtime_track_step(org_image, mode="overlay")
+                        seg_out = self.segmenter.realtime_track_step(
+                            org_image,
+                            mode=self._vap_prompt_mode(),
+                            alpha=self.vap_alpha,
+                        )
 
                     segmented_image = np.array(seg_out["segmented_image"])
                     self.image_used_for_segmentation = segmented_image
                     image = self._resize_image(segmented_image)
 
-                    if task_description is not None:
-                        task_description = task_description.format(personalization_token="red object")
-                        print("Personalized task description:", task_description)
+                    if task_description is not None and self.vap_rewrite_enabled:
+                        if "{personalization_token}" in task_description:
+                            token = self._vap_personalization_token()
+                            task_description = task_description.format(personalization_token=token)
+                            print("Personalized task description:", task_description)
                 else:
                     assert False, "Non-tracking segmentation path is not implemented in this inference code."
+            elif task_description is not None and self.vap_rewrite_enabled:
+                if "{personalization_token}" in task_description:
+                    token = self._vap_personalization_token()
+                    task_description = task_description.format(personalization_token=token)
+                    print("Personalized task description:", task_description)
 
             start_time = time.time()
 
@@ -406,4 +502,3 @@ class AllenzrenPiInference:
         axs["image"].set_xlabel("Time in one episode (subsampled)")
         plt.legend()
         plt.savefig(save_path)
-

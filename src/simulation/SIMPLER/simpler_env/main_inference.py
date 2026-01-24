@@ -1,4 +1,5 @@
 import os
+import json
 
 import numpy as np
 import tensorflow as tf
@@ -15,6 +16,50 @@ except ImportError as e:
 
 if __name__ == "__main__":
     args = get_args()
+
+    def _vap_enabled(args) -> bool:
+        return bool(args.use_vap) and args.vap_mode != "off"
+
+    def _build_vap_tag(args) -> str:
+        prompt_enabled = _vap_enabled(args) and args.vap_mode in ("full", "mask_only")
+        rewrite_enabled = _vap_enabled(args) and args.vap_mode in ("full", "rewrite_only")
+        k_tag = "Kall" if args.vap_k == 0 else f"K{args.vap_k}"
+        parts = [f"vap_{args.vap_mode}", args.vap_agg, k_tag]
+        if args.vap_k > 0:
+            parts.append(args.vap_ref_sampling)
+            parts.append(f"seed{args.vap_seed}")
+        if prompt_enabled:
+            parts.append(args.vap_prompt_type)
+            parts.append(f"a{args.vap_alpha:g}")
+        else:
+            parts.append("prompt_off")
+        if rewrite_enabled:
+            parts.append(f"rewrite_{args.vap_rewrite_template}")
+        else:
+            parts.append("rewrite_off")
+        return "_".join(parts)
+
+    if args.use_vap:
+        vap_tag = _build_vap_tag(args)
+        if args.additional_env_save_tags is None:
+            args.additional_env_save_tags = vap_tag
+        else:
+            args.additional_env_save_tags = f"{args.additional_env_save_tags}_{vap_tag}"
+        os.makedirs(args.logging_dir, exist_ok=True)
+        vap_config = {
+            "use_vap": bool(args.use_vap),
+            "vap_mode": args.vap_mode,
+            "vap_rewrite_template": args.vap_rewrite_template,
+            "vap_agg": args.vap_agg,
+            "vap_k": args.vap_k,
+            "vap_ref_sampling": args.vap_ref_sampling,
+            "vap_seed": args.vap_seed,
+            "vap_prompt_type": args.vap_prompt_type,
+            "vap_alpha": args.vap_alpha,
+        }
+        vap_config_path = os.path.join(args.logging_dir, f"{vap_tag}.json")
+        with open(vap_config_path, "w", encoding="utf-8") as f:
+            json.dump(vap_config, f, indent=2)
 
     os.environ["DISPLAY"] = ""
     # prevent a single jax process from taking up all the GPU memory
@@ -133,6 +178,14 @@ if __name__ == "__main__":
             use_torch_compile=args.use_torch_compile,
             use_vap=args.use_vap,
             reference_image_path=args.personalization_reference_image_path,
+            vap_mode=args.vap_mode,
+            vap_rewrite_template=args.vap_rewrite_template,
+            vap_agg=args.vap_agg,
+            vap_k=args.vap_k,
+            vap_ref_sampling=args.vap_ref_sampling,
+            vap_seed=args.vap_seed,
+            vap_prompt_type=args.vap_prompt_type,
+            vap_alpha=args.vap_alpha,
             env_name=args.env_name,
         )
     elif args.policy_model == "dummy":

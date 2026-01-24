@@ -151,7 +151,12 @@ def _draw_bboxes(
             draw.text((tx, ty), tag, fill=c)
     return im
 
-def _overlay_mask_rgb(img: Image.Image, mask: np.ndarray, color=(255, 0, 0)) -> Image.Image:
+def _overlay_mask_rgb(
+    img: Image.Image,
+    mask: np.ndarray,
+    color=(255, 0, 0),
+    alpha: float = 0.5,
+) -> Image.Image:
     """
     RGB/RGBA 이미지 위에 2D 마스크(0/1)를 반투명 오버레이.
     - 마스크가 (1,H,W), (H,W,1), (N,H,W) 등이어도 안전하게 (H,W)로 정규화.
@@ -200,8 +205,8 @@ def _overlay_mask_rgb(img: Image.Image, mask: np.ndarray, color=(255, 0, 0)) -> 
     if m.ndim != 2 or m.shape != (H, W):
         raise ValueError(f"overlay: mask shape {m.shape} incompatible with image {(H, W)}")
 
-    # 3) 브로드캐스팅으로 합성 (alpha=0.5)
-    alpha = 0.5
+    # 3) 브로드캐스팅으로 합성
+    alpha = float(alpha)
     m3 = m.astype(np.float32)[..., None]       # (H,W,1)
     col = np.array(color, dtype=np.float32).reshape(1, 1, 3)
     out_rgb = rgb * (1.0 - alpha * m3) + col * (alpha * m3)
@@ -212,6 +217,31 @@ def _overlay_mask_rgb(img: Image.Image, mask: np.ndarray, color=(255, 0, 0)) -> 
         return Image.fromarray(out, mode="RGBA")
     else:
         return Image.fromarray(out_rgb, mode="RGB")
+
+
+def _overlay_bbox_rgb(
+    img: Image.Image,
+    box_xyxy: Optional[List[int]],
+    color=(255, 0, 0),
+    alpha: float = 0.5,
+    width: int = 3,
+) -> Image.Image:
+    if box_xyxy is None:
+        return img.copy()
+    arr = np.asarray(img)
+    keep_alpha = (arr.ndim == 3 and arr.shape[2] == 4)
+    im = img.convert("RGBA") if keep_alpha else img.convert("RGB")
+    overlay = im.copy()
+    draw = ImageDraw.Draw(overlay)
+    alpha = float(alpha)
+    a = int(max(0, min(1, alpha)) * 255)
+    outline_color = (color[0], color[1], color[2], a)
+    draw.rectangle([int(v) for v in box_xyxy], outline=outline_color, width=int(width))
+    if keep_alpha:
+        return Image.alpha_composite(im, overlay)
+    return overlay.convert("RGB")
+
+
 
 def _alpha_cutout(img: Image.Image, mask: np.ndarray) -> Image.Image:
     """Return RGBA with alpha=0 outside mask."""
@@ -437,6 +467,26 @@ def _majority_vote(sim_rxc: torch.Tensor) -> Tuple[int, Dict[str, Any]]:
     return int(selected), info
 
 
+def _mean_similarity_select(sim_rxc: torch.Tensor) -> Tuple[int, Dict[str, Any]]:
+    """
+    sim_rxc: (R, C) cosine similarities; select by max mean similarity across references.
+    Tie-breaker: max similarity across refs.
+    """
+    mean_scores = sim_rxc.mean(dim=0)  # (C,)
+    winners = (mean_scores == mean_scores.max()).nonzero(as_tuple=True)[0].tolist()
+    if len(winners) == 1:
+        selected = winners[0]
+    else:
+        maxv = sim_rxc.max(dim=0).values
+        selected = winners[int(maxv[winners].argmax().item())]
+    info = {
+        "mean_per_crop": mean_scores.detach().cpu().tolist(),
+        "max_per_crop": sim_rxc.max(dim=0).values.detach().cpu().tolist(),
+        "mean_winner_indices": winners,
+    }
+    return int(selected), info
+
+
 # ------------------------------
 # Public API
 # ------------------------------
@@ -564,7 +614,9 @@ class PersonalizedSegmenter:
         query: str,
         image: Union[str, Image.Image, np.ndarray],
         key: Optional[str] = None,                  # preembed_reference(name=...)의 name
-        mode: str = "overlay",                      # overlay | cutout | binary-mask | selected-box
+        mode: str = "overlay",                      # overlay | cutout | binary-mask | selected-box | bbox
+        agg_mode: str = "vote",
+        alpha: float = 0.5,
     ) -> Dict[str, Any]:
         """
         첫 프레임에서 기존 personalized voting으로 대상 선택(박스/마스크) → SAM2 streaming 세션 seed.
@@ -578,7 +630,13 @@ class PersonalizedSegmenter:
 
         # 1) 우리 파이프라인으로 '대상 박스'를 고름
         seg0 = self.segment_using_embedded_reference(
-            query=query, image=pil, mode="overlay", return_debug=False, key=key
+            query=query,
+            image=pil,
+            mode="overlay",
+            return_debug=False,
+            key=key,
+            agg_mode=agg_mode,
+            alpha=alpha,
         )
         init_box = seg0.get("selected_box_xyxy", None)
         init_mask = seg0.get("mask", None)
@@ -646,8 +704,10 @@ class PersonalizedSegmenter:
             seg_im = _alpha_cutout(pil, m)
         elif mode == "selected-box":
             seg_im = _draw_bboxes(pil, [init_box], selected_index=0)
+        elif mode == "bbox":
+            seg_im = _overlay_bbox_rgb(pil, init_box, color=(255, 0, 0), alpha=alpha)
         else:
-            seg_im = _overlay_mask_rgb(pil, m, color=(255, 0, 0))
+            seg_im = _overlay_mask_rgb(pil, m, color=(255, 0, 0), alpha=alpha)
 
         return {
             "segmented_image": seg_im,
@@ -663,6 +723,7 @@ class PersonalizedSegmenter:
         self,
         image: Union[str, Image.Image, np.ndarray],
         mode: str = "overlay",
+        alpha: float = 0.5,
     ) -> Dict[str, Any]:
         """
         (Streaming) 이미 start_realtime_tracking*으로 seed된 후,
@@ -706,8 +767,10 @@ class PersonalizedSegmenter:
             seg_im = _alpha_cutout(pil, m)
         elif mode == "selected-box":
             seg_im = _draw_bboxes(pil, [box_xyxy] if box_xyxy else [], selected_index=0)
+        elif mode == "bbox":
+            seg_im = _overlay_bbox_rgb(pil, box_xyxy, color=(255, 0, 0), alpha=alpha)
         else:
-            seg_im = _overlay_mask_rgb(pil, m, color=(255, 0, 0))
+            seg_im = _overlay_mask_rgb(pil, m, color=(255, 0, 0), alpha=alpha)
 
         return {
             "segmented_image": seg_im,
@@ -753,6 +816,7 @@ class PersonalizedSegmenter:
         dino_model_id: str = "facebook/dinov2-base",
         dino_pool: str = "cls",
         overwrite: bool = True,
+        ref_paths: Optional[List[str]] = None,
     ) -> Dict[str, Any]:
         """
         DINOv2로 레퍼런스 이미지를 미리 임베딩하고 self.preembedded_references[name]에 저장합니다.
@@ -772,7 +836,11 @@ class PersonalizedSegmenter:
             return self.preembedded_references[key]
 
         t1 = time.perf_counter()
-        ref_paths = _list_images(ref_folder_path)
+        if ref_paths is None:
+            if os.path.isfile(ref_folder_path):
+                ref_paths = [ref_folder_path]
+            else:
+                ref_paths = _list_images(ref_folder_path)
         if len(ref_paths) == 0:
             raise RuntimeError(f"No reference images found in: {ref_folder_path}")
         t2 = time.perf_counter()
@@ -831,6 +899,8 @@ class PersonalizedSegmenter:
         return_debug: bool = False,
         debug_save_dir: Optional[str] = None,
         key: Optional[str] = None,  # preembed_reference에서 지정한 name (없으면 자동 해석)
+        agg_mode: str = "vote",
+        alpha: float = 0.5,
     ) -> Dict[str, Any]:
         """
         self.preembedded_references에 저장된 DINOv2 참조 임베딩을 사용해 추론합니다.
@@ -897,9 +967,12 @@ class PersonalizedSegmenter:
         # 4) Voting
         t4s = time.perf_counter()
         sim = ref_feats @ crop_feats.t()                 # (R, C)
-        selected_j, vote_info = _majority_vote(sim)
+        if agg_mode == "avg":
+            selected_j, vote_info = _mean_similarity_select(sim)
+        else:
+            selected_j, vote_info = _majority_vote(sim)
         t4e = time.perf_counter()
-        print(f"[Time][segment_using_embedded_reference] voting: {t4e - t4s:.3f}s (winner={selected_j})")
+        print(f"[Time][segment_using_embedded_reference] voting: {t4e - t4s:.3f}s (winner={selected_j}, agg={agg_mode})")
 
         # 5) SAM segmentation
         t5s = time.perf_counter()
@@ -920,8 +993,10 @@ class PersonalizedSegmenter:
             seg_im = _alpha_cutout(pil, mask)
         elif mode == "selected-box":
             seg_im = _draw_bboxes(pil, boxes_xyxy.tolist(), selected_index=selected_j)
+        elif mode == "bbox":
+            seg_im = _overlay_bbox_rgb(pil, boxes_xyxy[selected_j].tolist(), color=(255, 0, 0), alpha=alpha)
         else:
-            seg_im = _overlay_mask_rgb(pil, mask, color=(255, 0, 0))
+            seg_im = _overlay_mask_rgb(pil, mask, color=(255, 0, 0), alpha=alpha)
         t6e = time.perf_counter()
         print(f"[Time][segment_using_embedded_reference] compose: {t6e - t6s:.3f}s")
 
@@ -967,6 +1042,8 @@ class PersonalizedSegmenter:
         mode: str = "overlay",     # "overlay" | "cutout" | "binary-mask" | "selected-box"
         return_debug: bool = False,
         debug_save_dir: Optional[str] = None,
+        agg_mode: str = "vote",
+        alpha: float = 0.5,
     ) -> Dict[str, Any]:
         """
         Args:
@@ -1048,9 +1125,12 @@ class PersonalizedSegmenter:
         # 4) Similarity + majority voting
         t5s = time.perf_counter()
         sim = ref_feats @ crop_feats.t()                  # (R,C)
-        selected_j, vote_info = _majority_vote(sim)
+        if agg_mode == "avg":
+            selected_j, vote_info = _mean_similarity_select(sim)
+        else:
+            selected_j, vote_info = _majority_vote(sim)
         t5e = time.perf_counter()
-        print(f"[Time][segment] voting: {t5e - t5s:.3f}s (winner={selected_j})")
+        print(f"[Time][segment] voting: {t5e - t5s:.3f}s (winner={selected_j}, agg={agg_mode})")
 
         # 5) Selected box visualization (optional)
         if debug_save_dir:
@@ -1077,8 +1157,10 @@ class PersonalizedSegmenter:
             seg_im = _alpha_cutout(pil, mask)
         elif mode == "selected-box":
             seg_im = _draw_bboxes(pil, boxes_xyxy.tolist(), selected_index=selected_j)
+        elif mode == "bbox":
+            seg_im = _overlay_bbox_rgb(pil, boxes_xyxy[selected_j].tolist(), color=(255, 0, 0), alpha=alpha)
         else:  # "overlay"
-            seg_im = _overlay_mask_rgb(pil, mask, color=(255, 0, 0))
+            seg_im = _overlay_mask_rgb(pil, mask, color=(255, 0, 0), alpha=alpha)
         t7e = time.perf_counter()
         print(f"[Time][segment] compose: {t7e - t7s:.3f}s")
 

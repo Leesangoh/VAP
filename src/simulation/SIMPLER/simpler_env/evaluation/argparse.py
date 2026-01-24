@@ -58,6 +58,59 @@ def get_args():
     parser.add_argument("--use-torch-compile", action="store_true", default=True, help="Use torch.compile for the model for allenzrenpi")
     parser.add_argument("--use-vap", action="store_true", default=False, help="Use VAP (Visual Action Planning) during inference for allenzrenpi")
     parser.add_argument(
+        "--vap-mode",
+        type=str,
+        default="full",
+        choices=["full", "mask_only", "rewrite_only", "off"],
+        help="VAP ablation mode: full (mask+rewrite), mask_only, rewrite_only, off",
+    )
+    parser.add_argument(
+        "--vap-rewrite-template",
+        type=str,
+        default="color",
+        choices=["color", "highlighted", "highlighted_in_color"],
+        help="Instruction rewrite template when VAP rewrite is enabled",
+    )
+    parser.add_argument(
+        "--vap-agg",
+        type=str,
+        default="vote",
+        choices=["vote", "avg"],
+        help="Reference aggregation mode for VAP proposal selection",
+    )
+    parser.add_argument(
+        "--vap-k",
+        type=int,
+        default=0,
+        help="Number of reference images to use (0 = all in directory)",
+    )
+    parser.add_argument(
+        "--vap-ref-sampling",
+        type=str,
+        default="random",
+        choices=["random", "diverse", "first"],
+        help="Reference subsampling strategy when vap-k > 0",
+    )
+    parser.add_argument(
+        "--vap-seed",
+        type=int,
+        default=0,
+        help="Seed for reference subsampling when vap-k > 0",
+    )
+    parser.add_argument(
+        "--vap-prompt-type",
+        type=str,
+        default="mask",
+        choices=["mask", "bbox"],
+        help="Visual prompt type for VAP mask overlay",
+    )
+    parser.add_argument(
+        "--vap-alpha",
+        type=float,
+        default=0.5,
+        help="Opacity for VAP visual prompt overlays",
+    )
+    parser.add_argument(
         "--robot-init-x-range",
         type=float,
         nargs=3,
