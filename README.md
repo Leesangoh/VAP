@@ -19,6 +19,24 @@
 <table align="center" style="border-collapse: collapse; border: none;">
   <tr>
     <td align="center" width="25%" style="border: none; padding: 5px;">
+      <img src="./static/videos/real_world_put_my_stuffed_toy.gif" width="100%" style="border-radius: 10px;" alt="Put my stuffed toy into the plastic bowl">
+      <br><b>"Put my stuffed toy into the plastic bowl"</b>
+    </td>
+    <td align="center" width="25%" style="border: none; padding: 5px;">
+      <img src="./static/videos/real_world_put_brothers_dog_and_my_ornament.gif" width="100%" style="border-radius: 10px;" alt="Put my brother's dog figurine and my ornament into the plastic bowl">
+      <br><b>"Put my brother's dog figurine and my ornament into the plastic bowl"</b>
+    </td>
+    <td align="center" width="25%" style="border: none; padding: 5px;">
+      <img src="./static/videos/real_world_put_my_pouch.gif" width="100%" style="border-radius: 10px;" alt="Put my pouch into the plastic bowl">
+      <br><b>"Put my pouch into the plastic bowl"</b>
+    </td>
+    <td align="center" width="25%" style="border: none; padding: 5px;">
+      <img src="./static/videos/real_world_put_my_cat_and_brothers_owl.gif" width="100%" style="border-radius: 10px;" alt="Put my cat figurine and my brother's owl figurine into the plastic bowl">
+      <br><b>"Put my cat figurine and my brother's owl figurine into the plastic bowl"</b>
+    </td>
+  </tr>
+  <tr>
+    <td align="center" width="25%" style="border: none; padding: 5px;">
       <img src="./static/videos/simpler_bridge_camera.gif" width="100%" style="border-radius: 10px;" alt="Put my camera on towel">
       <br><b>"Put my camera on towel"</b>
     </td>
