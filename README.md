@@ -104,7 +104,7 @@ export HF_HOME=$HOME/.cache/huggingface  # Modify if needed
 Please download the files below and place them in the correct directories:
 
 * **User-provided Object Photos** (Unzip into `${VAP_HOME}/datasets`)
-    * [https://drive.google.com/file/d/12bAKnmlTmVXuT0SEmDUhgLkMJVmu7Tjb/view?usp=drive_link](https://drive.google.com/file/d/12bAKnmlTmVXuT0SEmDUhgLkMJVmu7Tjb/view?usp=drive_link)
+    * [https://drive.google.com/file/d/1GMhmpQJ7ylMcYjjrUtxxq8Kl88V2jFr0/view?usp=drive_link](https://drive.google.com/file/d/1GMhmpQJ7ylMcYjjrUtxxq8Kl88V2jFr0/view?usp=drive_link)
 * **Personalized-VLABench Assets** (Unzip into `${VAP_HOME}/src/simulation/VLABench/VLABench/assets`)
     * [https://drive.google.com/file/d/1JLoNanInxlTHmc-blqV4imTBBbylyJeV/view?usp=drive_link](https://drive.google.com/file/d/1JLoNanInxlTHmc-blqV4imTBBbylyJeV/view?usp=drive_link)
 
