@@ -1432,7 +1432,7 @@ _CONFIGS = [
             action_horizon=4,
         ),
         data=LeRobotSO101DataConfig(
-            repo_id="<your_dataset_path>/datasets/so101-all-merged",
+            repo_id="/home/leesangoh/datasets/so101-all-merged",
             base_config=DataConfig(
                 prompt_from_task=True,
             ),
@@ -1483,7 +1483,7 @@ _CONFIGS = [
             action_horizon=32,
         ),
         data=LeRobotSO101DataConfig(
-            repo_id="<your_dataset_path>/datasets/so101-all-merged-horizon-32",
+            repo_id="/home/leesangoh/datasets/so101-all-merged-horizon-32",
             base_config=DataConfig(
                 prompt_from_task=True,
             ),

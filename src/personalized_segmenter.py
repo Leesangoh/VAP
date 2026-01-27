@@ -403,26 +403,38 @@ def _segment_with_hf_sam(
 # ------------------------------
 # Voting
 # ------------------------------
-def _majority_vote(sim_rxc: torch.Tensor) -> Tuple[int, Dict[str, Any]]:
+def _majority_vote(sim_rxc: torch.Tensor, tie_break: bool = False) -> Tuple[int, Dict[str, Any]]:
     """
     sim_rxc: (R, C) cosine similarities; vote argmax per ref.
-    Tie-breakers: sum, then max.
+    Tie-breakers: if tie_break, use mean similarity among tied; else sum, then max.
     """
     R, C = sim_rxc.shape
     per_ref_best = sim_rxc.argmax(dim=1)                 # (R,)
     counts = torch.bincount(per_ref_best, minlength=C)   # (C,)
     winners = (counts == counts.max()).nonzero(as_tuple=True)[0].tolist()
+    tie_break_used = False
+    mean_scores = None
 
     if len(winners) == 1:
         selected = winners[0]
     else:
-        sums = sim_rxc.sum(dim=0)                        # (C,)
-        cand2 = [w for w in winners if sums[w].item() == sums[winners].max().item()]
-        if len(cand2) == 1:
-            selected = cand2[0]
+        if tie_break:
+            tie_break_used = True
+            mean_scores = sim_rxc.mean(dim=0)            # (C,)
+            cand2 = [w for w in winners if mean_scores[w].item() == mean_scores[winners].max().item()]
+            if len(cand2) == 1:
+                selected = cand2[0]
+            else:
+                maxv = sim_rxc.max(dim=0).values
+                selected = cand2[int(maxv[cand2].argmax().item())]
         else:
-            maxv = sim_rxc.max(dim=0).values
-            selected = cand2[int(maxv[cand2].argmax().item())]
+            sums = sim_rxc.sum(dim=0)                    # (C,)
+            cand2 = [w for w in winners if sums[w].item() == sums[winners].max().item()]
+            if len(cand2) == 1:
+                selected = cand2[0]
+            else:
+                maxv = sim_rxc.max(dim=0).values
+                selected = cand2[int(maxv[cand2].argmax().item())]
 
     info = {
         "per_ref_best_index": per_ref_best.detach().cpu().tolist(),
@@ -430,7 +442,10 @@ def _majority_vote(sim_rxc: torch.Tensor) -> Tuple[int, Dict[str, Any]]:
         "vote_winner_indices": winners,
         "sum_per_crop": sim_rxc.sum(dim=0).detach().cpu().tolist(),
         "max_per_crop": sim_rxc.max(dim=0).values.detach().cpu().tolist(),
+        "tie_break_used": tie_break_used,
     }
+    if mean_scores is not None:
+        info["mean_per_crop"] = mean_scores.detach().cpu().tolist()
     return int(selected), info
 
 
@@ -686,13 +701,14 @@ class PersonalizedSegmenter:
         mode: str = "overlay",
         session_id: str = "default",
         obj_id: Optional[int] = None,
+        tie_break: bool = False,
     ) -> Dict[str, Any]:
         if not self._rt_enabled:
             raise RuntimeError("enable_sam2_tracking()을 먼저 호출하세요.")
 
         pil = _load_image_any(image)
         seg0 = self.segment_using_embedded_reference(
-            query=query, image=pil, mode="overlay", return_debug=False, key=key
+            query=query, image=pil, mode="overlay", return_debug=False, key=key, tie_break=tie_break
         )
         init_box = seg0.get("selected_box_xyxy"); init_mask = seg0.get("mask")
 
@@ -865,6 +881,79 @@ class PersonalizedSegmenter:
             )
         return self._dinov2_cache[key]
 
+    @torch.no_grad()
+    def detect_open_vocab(
+        self,
+        query: str,
+        image,
+        mode: str = "selected-box",
+        with_sam: bool = False,
+        box_threshold: Optional[float] = None,
+        text_threshold: Optional[float] = None,
+        nms_iou: Optional[float] = None,
+        max_boxes: Optional[int] = None,
+    ) -> Dict[str, Any]:
+        t0 = time.perf_counter()
+        pil = _load_image_any(image)
+        boxes_xyxy, scores, labels = _detect_boxes_with_hf_gdino(
+            image=pil,
+            text_query=query,
+            gd_processor=self.gd_processor,
+            gd_model=self.gd_model,
+            box_threshold=self.box_threshold if box_threshold is None else float(box_threshold),
+            text_threshold=self.text_threshold if text_threshold is None else float(text_threshold),
+            nms_iou=self.nms_iou if nms_iou is None else float(nms_iou),
+            max_boxes=self.max_boxes if max_boxes is None else int(max_boxes),
+        )
+        if boxes_xyxy.shape[0] == 0:
+            return {
+                "segmented_image": pil.copy(),
+                "mask": None,
+                "boxes_xyxy": boxes_xyxy,
+                "scores": scores,
+                "labels": labels,
+                "selected_box_xyxy": None,
+                "selected_index": None,
+                "elapsed_sec": time.perf_counter() - t0,
+            }
+        selected_index = int(np.argmax(scores))
+        selected_box = boxes_xyxy[selected_index].tolist()
+        mask = None
+        if with_sam:
+            chosen_box = boxes_xyxy[[selected_index], :]
+            masks = _segment_with_hf_sam(
+                pil, chosen_box, self.sam_model, self.sam_processor, device=self.device
+            )
+            mask = _ensure_mask_hw(masks, threshold=0.0).astype(np.uint8)
+        if mask is None and mode in ("binary-mask", "cutout", "overlay"):
+            W, H = pil.size
+            box_mask = np.zeros((H, W), dtype=np.uint8)
+            x1, y1, x2, y2 = selected_box
+            box_mask[max(0, y1): min(H, y2 + 1), max(0, x1): min(W, x2 + 1)] = 1
+            mask = box_mask
+
+        if mode == "binary-mask":
+            seg_im = Image.fromarray(mask.astype(np.uint8) * 255, mode="L") if mask is not None else pil.copy()
+        elif mode == "cutout":
+            seg_im = _alpha_cutout(pil, mask) if mask is not None else pil.copy()
+        elif mode == "selected-box":
+            seg_im = _draw_bboxes(pil, boxes_xyxy.tolist(), selected_index=selected_index)
+        elif mode == "overlay":
+            seg_im = _overlay_mask_rgb(pil, mask, color=(0, 0, 255)) if mask is not None else pil.copy()
+        else:
+            seg_im = pil.copy()
+
+        return {
+            "segmented_image": seg_im,
+            "mask": mask,
+            "boxes_xyxy": boxes_xyxy,
+            "scores": scores,
+            "labels": labels,
+            "selected_box_xyxy": selected_box,
+            "selected_index": selected_index,
+            "elapsed_sec": time.perf_counter() - t0,
+        }
+
     # ------------------------------
     # NEW #1: Pre-embed references into self (DINOv2 only)
     # ------------------------------
@@ -954,6 +1043,7 @@ class PersonalizedSegmenter:
         return_debug: bool = False,
         debug_save_dir: Optional[str] = None,
         key: Optional[str] = None,  # preembed_reference에서 지정한 name (없으면 자동 해석)
+        tie_break: bool = False,
     ) -> Dict[str, Any]:
         """
         self.preembedded_references에 저장된 DINOv2 참조 임베딩을 사용해 추론합니다.
@@ -1020,7 +1110,7 @@ class PersonalizedSegmenter:
         # 4) Voting
         t4s = time.perf_counter()
         sim = ref_feats @ crop_feats.t()                 # (R, C)
-        selected_j, vote_info = _majority_vote(sim)
+        selected_j, vote_info = _majority_vote(sim, tie_break=tie_break)
         t4e = time.perf_counter()
         print(f"[Time][segment_using_embedded_reference] voting: {t4e - t4s:.3f}s (winner={selected_j})")
 
@@ -1090,6 +1180,7 @@ class PersonalizedSegmenter:
         mode: str = "overlay",     # "overlay" | "cutout" | "binary-mask" | "selected-box"
         return_debug: bool = False,
         debug_save_dir: Optional[str] = None,
+        tie_break: bool = False,
     ) -> Dict[str, Any]:
         """
         Args:
@@ -1171,7 +1262,7 @@ class PersonalizedSegmenter:
         # 4) Similarity + majority voting
         t5s = time.perf_counter()
         sim = ref_feats @ crop_feats.t()                  # (R,C)
-        selected_j, vote_info = _majority_vote(sim)
+        selected_j, vote_info = _majority_vote(sim, tie_break=tie_break)
         t5e = time.perf_counter()
         print(f"[Time][segment] voting: {t5e - t5s:.3f}s (winner={selected_j})")
 

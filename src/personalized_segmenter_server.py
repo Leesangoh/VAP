@@ -290,6 +290,38 @@ class SegRPC:
                     "used_token": tok,
                 }
 
+            elif op == "open_vocab_detect":
+                img = req["image"]
+                query = req.get("query", "object")
+                mode = req.get("mode", "selected-box")
+                with_sam = bool(req.get("with_sam", False))
+                kw = {
+                    "box_threshold": req.get("box_threshold", None),
+                    "text_threshold": req.get("text_threshold", None),
+                    "nms_iou": req.get("nms_iou", None),
+                    "max_boxes": req.get("max_boxes", None),
+                }
+                pil = Image.fromarray(img.astype(np.uint8), mode="RGB")
+                async with self.lock:
+                    r = self.seg.detect_open_vocab(
+                        query=query,
+                        image=pil,
+                        mode=mode,
+                        with_sam=with_sam,
+                        **kw,
+                    )
+                seg_np = np.array(r["segmented_image"])
+                out = {
+                    "segmented_image": seg_np,
+                    "mask": r.get("mask"),
+                    "boxes_xyxy": r.get("boxes_xyxy"),
+                    "scores": r.get("scores"),
+                    "labels": r.get("labels"),
+                    "selected_box_xyxy": r.get("selected_box_xyxy"),
+                    "selected_index": r.get("selected_index"),
+                    "elapsed_sec": r.get("elapsed_sec"),
+                }
+
             else:
                 raise ValueError(f"Unknown op: {op}")
 
