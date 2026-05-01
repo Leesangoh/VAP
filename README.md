@@ -2,11 +2,14 @@
 
 # Bring My Cup! ☕<br>Personalizing Vision-Language-Action Models with Visual Attentive Prompting
 
+[![ICML 2026](https://img.shields.io/badge/ICML-2026-1A73E8.svg)](https://icml.cc/Conferences/2026)
 [![arXiv](https://img.shields.io/badge/arXiv-2512.20014-b31b1b.svg)](https://arxiv.org/abs/2512.20014)
 [![PDF](https://img.shields.io/badge/PDF-Download-red.svg)](https://arxiv.org/pdf/2512.20014)
 [![Project Page](https://img.shields.io/badge/Project-Website-blue)](https://vap-project.github.io)
 [![HuggingFace](https://img.shields.io/badge/%F0%9F%A4%97%20Hugging%20Face-Models-yellow)](https://huggingface.co/leesangoh)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
+
+<h3>🎉 Accepted at <a href="https://icml.cc/Conferences/2026">ICML 2026</a> 🎉</h3>
 
 <br>
 
@@ -243,10 +246,10 @@ Download `model.safetensors` from the link below and place it in `$HF_HOME/pi05-
 If you find this work useful in your research, please cite:
 
 ```bibtex
-@article{lee2025bring,
+@inproceedings{lee2026bring,
   title={Bring My Cup! Personalizing Vision-Language-Action Models with Visual Attentive Prompting},
   author={Lee, Sangoh and Mo, Sangwoo and Han, Wook-Shin},
-  journal={arXiv preprint arXiv:2512.20014},
-  year={2025}
+  booktitle={Proceedings of the International Conference on Machine Learning (ICML)},
+  year={2026}
 }
 ```
